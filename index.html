@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SabiCount Roofing</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--accent:#facc15;--text:#fff;--muted:#cbd5e1}
+body.light{--bg:#f1f5f9;--card:#fff;--accent:#d97706;--text:#0f172a;--muted:#475569}
+body.blue{--bg:#082f49;--card:#0c4a6e;--accent:#38bdf8;--text:#fff;--muted:#bae6fd}
+body.green{--bg:#052e16;--card:#14532d;--accent:#4ade80;--text:#fff;--muted:#bbf7d0}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 90px}
+h1{color:var(--accent);margin:4px 0}h2{color:var(--accent)}
+.sub{color:var(--muted);margin-bottom:16px;line-height:1.6}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:bold;cursor:pointer}
+.tab{background:var(--card);color:var(--text);white-space:nowrap}
+.tab.active{background:var(--accent);color:#000}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:0;border-radius:10px;box-sizing:border-box;font-size:16px}
+select{margin-top:8px;background:var(--accent);font-weight:bold}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.add{width:100%;background:#22c55e;margin-top:14px;font-size:16px}
+.optBtn{width:100%;background:var(--accent);margin-top:14px;font-size:16px}
+.ghost{width:100%;background:transparent;color:var(--accent);border:2px solid var(--accent);margin-top:10px}
+.live{background:#14532d;color:#fff;padding:13px;border-radius:12px;font-weight:bold}
+.last{background:rgba(100,116,139,.35);padding:12px;border-radius:12px;margin-top:12px}
+.line{display:grid;grid-template-columns:30px 1fr 1fr 85px 35px;gap:6px;align-items:center;margin:8px 0}
+.line input{padding:9px}.del{background:#ef4444;color:#fff;padding:9px}
+.result{background:rgba(0,0,0,.35);padding:13px;border-radius:12px;line-height:1.7;margin-top:12px}
+.danger{width:100%;background:#ef4444;color:#fff;margin-top:10px}
+.small{color:var(--muted);font-size:14px;line-height:1.6}
+.sheet{background:rgba(100,116,139,.35);border-radius:12px;padding:12px;margin:10px 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;background:#ef4444}
+.part{background:#22c55e;color:#000;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-right:2px solid #0f172a;overflow:hidden}
+.waste{background:#ef4444;color:#fff;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.hero{font-size:42px;line-height:1.1;margin:28px 0 10px}
+.feature{padding:12px 0;border-bottom:1px solid rgba(148,163,184,.3)}
+.link{color:var(--accent);font-weight:bold;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.iconBtn{background:var(--card);color:var(--text)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var SUPABASE_URL='https://gqhnzbnvtreospecwhlq.supabase.co';
+var SUPABASE_KEY='sb_publishable_a0fFI9muu3V3usCD7tYapA_lkbAwtPW';
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function area(w,l,q){return w*l*(q||1)}
+var STOCK_WIDTH=1200,route='intro',current='ROOFING SHEETS';
+var types=['ROOFING SHEETS','TRIMMING','CEILING / CLADDING'];
+var roof=[],queue=[],trimBulk=[],ceilBulk=[],lastOptHTML='',user=null,theme='dark';
+try{var s=JSON.parse(localStorage.getItem('sabicount_v14')||'null');
+if(s){roof=s.roof||[];queue=s.queue||[];trimBulk=s.trimBulk||[];ceilBulk=s.ceilBulk||[];theme=s.theme||'dark'}}catch(e){}
+document.body.className=theme=='dark'?'':theme;
+function save(){localStorage.setItem('sabicount_v14',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme}))}
+function go(r){route=r;render()}
+function parseList(id){return document.getElementById(id).value.split(/[, ]+/).map(Number).filter(function(n){return n>0})}
+function parseQty(id){return document.getElementById(id).value.split(/[,. ]+/).map(Number).filter(function(n){return n>0})}
+function appendValue(id,v){if(!v)return;var i=document.getElementById(id);i.value=i.value.trim()?i.value.trim()+','+v:v}
+function multiRows(q,a,b){var c=Math.max(q.length,a.length,b.length);
+if((q.length>1&&q.length!=c)||(a.length>1&&a.length!=c)||(b.length>1&&b.length!=c))return null;
+var r=[];for(var i=0;i<c;i++)r.push({q:q.length==1?q[0]:q[i],a:a.length==1?a[0]:a[i],b:b.length==1?b[0]:b[i]});return r}
+
+function render(){var root=document.getElementById('root');
+if(route=='intro')root.innerHTML=introHTML();
+else if(route=='login')root.innerHTML=loginHTML();
+else if(route=='register')root.innerHTML=registerHTML();
+else if(route=='forgot')root.innerHTML=forgotHTML();
+else if(route=='settings')root.innerHTML=settingsHTML();
+else{root.innerHTML=homeHTML();if(current=='TRIMMING')renderTrim();if(current=='CEILING / CLADDING')renderCeil()}
+save()}
+
+function introHTML(){return '<div class="sub">by Lancetech</div><h1 class="hero">SabiCount Roofing</h1>'+
+'<p class="sub">Professional roofing calculation made simple. Calculate roofing sheets, trimming and ceiling/cladding accurately, reduce waste, and prepare your material list with confidence.</p>'+
+'<div class="card"><div class="feature"><b>ROOFING SHEETS</b><br><span class="small">Single or bulk pieces with lengths.</span></div>'+
+'<div class="feature"><b>TRIMMING</b><br><span class="small">Multiple qty, length and width with optimization.</span></div>'+
+'<div class="feature"><b>CEILING / CLADDING</b><br><span class="small">Width x length area calculation.</span></div></div>'+
+'<button class="optBtn" onclick="go(\'register\')">GET STARTED</button><button class="ghost" onclick="go(\'login\')">LOGIN</button>'}
+function loginHTML(){return '<h1>Welcome Back</h1><p class="sub">Login to continue.</p><div class="card">'+
+'<label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password">'+
+'<button class="optBtn" onclick="doLogin()">LOGIN</button>'+
+'<p class="small"><span class="link" onclick="go(\'forgot\')">Forgot password?</span></p>'+
+'<p class="small">No account? <span class="link" onclick="go(\'register\')">Register</span></p></div>'+
+'<button class="ghost" onclick="go(\'intro\')">Back</button>'}
+function registerHTML(){return '<h1>Create Account</h1><p class="sub">Create your SabiCount account.</p><div class="card">'+
+'<label>Full Name</label><input id="name"><label>Email</label><input id="email" type="email">'+
+'<label>Password</label><input id="password" type="password" placeholder="Min 6 characters">'+
+'<button class="optBtn" onclick="doRegister()">REGISTER</button>'+
+'<p class="small">Already have account? <span class="link" onclick="go(\'login\')">Login</span></p></div>'+
+'<button class="ghost" onclick="go(\'intro\')">Back</button>'}
+function forgotHTML(){return '<h1>Forgot Password</h1><p class="sub">Enter email for reset link.</p><div class="card">'+
+'<label>Email</label><input id="email" type="email"><button class="optBtn" onclick="doForgot()">SEND RESET LINK</button></div>'+
+'<button class="ghost" onclick="go(\'login\')">Back to Login</button>'}
+
+async function doRegister(){var name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+if(!name||!email||password.length<6){alert('Fill name, email and password (min 6)');return}
+var res=await sb.auth.signUp({email:email,password:password,options:{data:{full_name:name}}});
+if(res.error){alert(res.error.message);return}
+if(res.data.session){setUser(res.data.user);go('home')}else{alert('Account created. Check email to confirm, then login.');go('login')}}
+async function doLogin(){var res=await sb.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
+if(res.error){alert(res.error.message);return}setUser(res.data.user);go('home')}
+async function doForgot(){var email=document.getElementById('email').value.trim();if(!email){alert('Enter email');return}
+var res=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});
+if(res.error){alert(res.error.message);return}alert('Reset link sent. Check email.');go('login')}
+async function doLogout(){await sb.auth.signOut();user=null;go('intro')}
+function setUser(u){user={id:u.id,email:u.email,name:(u.user_metadata&&u.user_metadata.full_name)||u.email};syncProfile()}
+async function syncProfile(){if(!user)return;await sb.from('profiles').upsert({id:user.id,full_name:user.name,email:user.email})}
+async function saveProject(){if(!user){alert('Login first');return}
+var title=prompt('Project title','Roofing Project');if(!title)return;
+var res=await sb.from('projects').insert({user_id:user.id,title:title,data:{roof:roof,trimBulk:trimBulk,ceilBulk:ceilBulk,current:current}});
+if(res.error){alert(res.error.message);return}alert('Project saved');loadHistory()}
+async function loadHistory(){var box=document.getElementById('historyList');box.innerHTML='<p class="small">Loading...</p>';
+var res=await sb.from('projects').select('*').order('created_at',{ascending:false});
+if(res.error){box.innerHTML=res.error.message;return}
+if(!res.data.length){box.innerHTML='<p class="small">No saved project yet</p>';return}
+window._projects=res.data;
+box.innerHTML=res.data.map(function(p,i){return '<div class="sheet"><b>'+p.title+'</b><br><span class="small">'+
+new Date(p.created_at).toLocaleString()+'</span><button class="optBtn" onclick="openProject('+i+')">OPEN</button>'+
+'<button class="danger" onclick="deleteProject('+i+')">DELETE</button></div>'}).join('')}
+function openProject(i){var d=window._projects[i].data||{};roof=d.roof||[];trimBulk=d.trimBulk||[];ceilBulk=d.ceilBulk||[];
+current=d.current||'ROOFING SHEETS';queue=[];if(trimBulk.length)runOptimization();else lastOptHTML='';go('home')}
+async function deleteProject(i){var p=window._projects[i];if(!confirm('Delete '+p.title+'?'))return;
+var res=await sb.from('projects').delete().eq('id',p.id);if(res.error){alert(res.error.message);return}loadHistory()}
+
+function homeHTML(){var tabs=types.map(function(t){return '<button class="tab '+(t==current?'active':'')+'" onclick="current=\''+t+'\';render()">'+t+'</button>'}).join('');
+var page=current=='ROOFING SHEETS'?roofingHTML():current=='TRIMMING'?trimmingHTML():ceilingHTML();
+return '<div class="topbar"><div><h1>SabiCount Roofing</h1><div class="sub">Welcome'+(user?', '+user.name:'')+'</div></div>'+
+'<button class="iconBtn" onclick="go(\'settings\')">⚙️</button></div><div class="tabs">'+tabs+'</div>'+page}
+function settingsHTML(){return '<h1>Settings</h1><p class="sub">Tools and classic themes.</p>'+
+'<div class="card"><h2>Theme</h2><select onchange="setTheme(this.value)">'+
+'<option value="dark" '+(theme=='dark'?'selected':'')+'>Classic Dark / Gold</option>'+
+'<option value="light" '+(theme=='light'?'selected':'')+'>Classic Light</option>'+
+'<option value="blue" '+(theme=='blue'?'selected':'')+'>Classic Blue</option>'+
+'<option value="green" '+(theme=='green'?'selected':'')+'>Classic Green</option></select></div>'+
+'<div class="card"><h2>Tools</h2><button class="optBtn" onclick="saveProject()">SAVE PROJECT</button>'+
+'<button class="ghost" onclick="loadHistory()">HISTORY</button><div id="historyList"></div></div>'+
+'<div class="card"><h2>Account</h2><p class="small">'+(user?user.name+'<br>'+user.email:'No user')+'</p>'+
+'<button class="danger" onclick="doLogout()">LOGOUT</button></div><button class="ghost" onclick="go(\'home\')">Back Home</button>'}
+function setTheme(t){theme=t;document.body.className=t=='dark'?'':t;render()}
+
+function roofingHTML(){var m=0,p=0;roof.forEach(function(x){m+=x.q*x.len;p+=x.q});var locked=queue.length>0;
+var lines=roof.map(function(x,i){return '<div class="line"><b>'+(i+1)+'</b><input type="number" value="'+x.q+'" onchange="editRoof('+i+',\'q\',this.value)">'+
+'<input type="number" step="0.01" value="'+x.len+'" onchange="editRoof('+i+',\'len\',this.value)"><b>'+(x.q*x.len).toFixed(2)+'m</b>'+
+'<button class="del" onclick="roof.splice('+i+',1);render()">X</button></div>'}).join('')||'<p class="small">No lengths yet. You are adding No. 1</p>';
+return '<div class="card"><h2>ROOFING SHEETS</h2><div class="live">LIVE: '+m.toFixed(2)+'m | '+p+' pcs | '+roof.length+' lengths</div>'+
+'<p class="small">'+(locked?'🔒 Bulk locked: '+queue.join(', ')+' | Next Pieces '+queue[0]:'Pieces: 1 or 1,3,2,2,1 or 1.3.2.2.1')+'</p>'+
+'<div class="row"><div><label>Pieces</label><input id="qty" placeholder="1 or 1,3,2" value="'+(locked?queue[0]:'')+'" '+(locked?'disabled':'')+'></div>'+
+'<div><label>Length (m)</label><input id="len" type="number" step="0.01" placeholder="3.50"></div></div>'+
+'<button class="add" onclick="addRoof()">+ Add</button>'+(locked?'<button class="danger" onclick="queue=[];render()">Cancel Bulk</button>':'')+
+'<div class="last">Last Line: '+(roof.length?roof[roof.length-1].q+' x '+roof[roof.length-1].len+'m':'-')+'</div><h3>Summary</h3>'+lines+
+'<div class="result"><b>GRAND: '+m.toFixed(2)+'m | '+p+' pcs | '+roof.length+' lengths</b></div>'+
+'<button class="danger" onclick="clearRoof()">Clear ROOFING SHEETS</button></div>'}
+function addRoof(){var len=parseFloat(document.getElementById('len').value)||0;if(!len){alert('Type length first');return}var q;
+if(queue.length)q=queue.shift();else{var pieces=parseQty('qty');if(!pieces.length){alert('Type Pieces');return}q=pieces.shift();queue=pieces}
+roof.push({q:q,len:len});render()}
+function editRoof(i,k,v){roof[i][k]=parseFloat(v)||0;render()}
+function clearRoof(){if(confirm('Clear ROOFING SHEETS?')){roof=[];queue=[];render()}}
+
+function lengthOptions(){var h='<option value="">Length</option>';for(var i=1;i<=10;i+=0.5)h+='<option value="'+i+'">'+i+'m</option>';return h}
+function trimWidthOptions(){var h='<option value="">Width</option>';for(var i=80;i<=1000;i+=10)h+='<option value="'+i+'">'+i+'mm</option>';return h}
+function ceilWidthOptions(){var h='<option value="">Width</option>';for(var i=0.10;i<=1.201;i+=0.05){var v=i.toFixed(2);h+='<option value="'+v+'">'+v+'m / '+Math.round(i*1000)+'mm</option>'}return h}
+
+function trimmingHTML(){return '<div class="card"><h2>TRIMMING</h2><p class="small">Qty: 5,6,7,1 | Length: 6 | Width: 400,200,150,80</p>'+
+'<div class="row3"><div><label>Qty</label><input id="tQty" placeholder="5,6,7,1"></div>'+
+'<div><label>Length (m)</label><input id="tLen" placeholder="6"><select onchange="appendValue(\'tLen\',this.value);this.value=\'\'">'+lengthOptions()+'</select></div>'+
+'<div><label>Width (mm)</label><input id="tWid" placeholder="400,200"><select onchange="appendValue(\'tWid\',this.value);this.value=\'\'">'+trimWidthOptions()+'</select></div></div>'+
+'<button class="optBtn" onclick="calculateTrimming()">CALCULATE</button><h3>List</h3><div id="trimList"></div>'+
+'<div class="result" id="trimResult">List empty</div><div>'+lastOptHTML+'</div><button class="danger" onclick="clearTrim()">Clear List</button></div>'}
+function calculateTrimming(){var rows=multiRows(parseQty('tQty'),parseList('tLen'),parseList('tWid'));
+if(!rows){alert('Fill Qty, Length, Width. Multiple numbers must match');return}
+rows.forEach(function(r){trimBulk.push({q:r.q,len:r.a,wid:r.b})});runOptimization();render()}
+function trimCalc(x){var per=Math.max(1,Math.floor((STOCK_WIDTH+0.1)/x.wid));return{per:per,sheets:Math.ceil(x.q/per),area:area(x.wid/1000,x.len,x.q)}}
+function clearTrim(){if(confirm('Clear list?')){trimBulk=[];lastOptHTML='';render()}}
+function renderTrim(){var box=document.getElementById('trimList'),res=document.getElementById('trimResult');
+if(!trimBulk.length){box.innerHTML='';res.innerHTML='List empty';return}
+var sheets=0,totalArea=0,pcs=0,metres=0;
+box.innerHTML=trimBulk.map(function(x,i){var c=trimCalc(x);sheets+=c.sheets;totalArea+=c.area;pcs+=x.q;metres+=x.q*x.len;
+return '<div class="line"><b>'+(i+1)+'</b><span>'+x.q+' x '+x.len+'m</span><span>x '+x.wid+'mm</span><b>'+c.sheets+' sheets</b>'+
+'<button class="del" onclick="trimBulk.splice('+i+',1);runOptimization();render()">X</button></div><p class="small">'+c.per+' per sheet | Area: '+c.area.toFixed(2)+' sqm</p>'}).join('');
+res.innerHTML='<b>TOTAL: '+pcs+' pcs | '+metres.toFixed(2)+'m | Normal: '+sheets+' sheets | Area: '+totalArea.toFixed(2)+' sqm</b>'}
+function runOptimization(){if(!trimBulk.length){lastOptHTML='';return}var groups={},normal=0;
+trimBulk.forEach(function(x){if(!groups[x.len])groups[x.len]=[];for(var i=0;i<x.q;i++)groups[x.len].push(x.wid);normal+=trimCalc(x).sheets});
+var html='',opt=0,wasteTotal=0;
+Object.keys(groups).forEach(function(len){var pieces=groups[len].sort(function(a,b){return b-a}),sheets=[];
+pieces.forEach(function(w){var placed=false;for(var i=0;i<sheets.length;i++){var used=sheets[i].reduce(function(a,b){return a+b},0);
+if(used+w<=STOCK_WIDTH+0.1){sheets[i].push(w);placed=true;break}}if(!placed)sheets.push([w])});
+html+='<h3>Length '+len+'m - '+sheets.length+' sheet(s)</h3>';
+sheets.forEach(function(parts,i){opt++;var used=parts.reduce(function(a,b){return a+b},0),waste=Math.max(0,STOCK_WIDTH-used);wasteTotal+=waste;
+var bar=parts.map(function(w){return '<div class="part" style="width:'+(w/STOCK_WIDTH*100)+'%">'+w+'</div>'}).join('');
+if(waste)bar+='<div class="waste" style="width:'+(waste/STOCK_WIDTH*100)+'%">'+waste+'</div>';
+html+='<div class="sheet"><b>Sheet '+(i+1)+':</b> '+parts.join(' + ')+' = '+used+'mm<div class="bar">'+bar+'</div>Waste: <b>'+waste+'mm</b> | Used: <b>'+(used/STOCK_WIDTH*100).toFixed(1)+'%</b></div>'})});
+lastOptHTML='<div class="result"><b>OPTIMIZATION RESULT</b><br>Normal: <b>'+normal+' sheets</b><br>Optimization: <b>'+opt+' sheets</b><br>Sheets saved: <b>'+Math.max(0,normal-opt)+'</b><br>Total waste: <b>'+wasteTotal+'mm</b></div>'+html}
+
+function ceilingHTML(){return '<div class="card"><h2>CEILING / CLADDING</h2><p class="small">Qty: 2,5,8 | Width: 0.40,0.50,0.20 | Length: 1.00</p>'+
+'<div class="row3"><div><label>Qty</label><input id="cQty" placeholder="2,5,8"></div>'+
+'<div><label>Width (m)</label><input id="cWid" placeholder="0.40,0.50"><select onchange="appendValue(\'cWid\',this.value);this.value=\'\'">'+ceilWidthOptions()+'</select></div>'+
+'<div><label>Length (m)</label><input id="cLen" placeholder="1.00"><select onchange="appendValue(\'cLen\',this.value);this.value=\'\'">'+lengthOptions()+'</select></div></div>'+
+'<button class="optBtn" onclick="calculateCeiling()">CALCULATE</button><h3>List</h3><div id="ceilList"></div>'+
+'<div class="result" id="ceilResult">List empty</div><button class="danger" onclick="clearCeil()">Clear List</button></div>'}
+function calculateCeiling(){var widths=parseList('cWid').map(function(w){return w>2?w/100:w});
+var rows=multiRows(parseQty('cQty'),widths,parseList('cLen'));
+if(!rows){alert('Fill Qty, Width, Length. Multiple numbers must match');return}
+rows.forEach(function(r){ceilBulk.push({q:r.q,wid:r.a,len:r.b})});render()}
+function clearCeil(){if(confirm('Clear list?')){ceilBulk=[];render()}}
+function renderCeil(){var box=document.getElementById('ceilList'),res=document.getElementById('ceilResult');
+if(!ceilBulk.length){box.innerHTML='';res.innerHTML='List empty';return}var pcs=0,totalArea=0;
+box.innerHTML=ceilBulk.map(function(x,i){var a=area(x.wid,x.len,x.q);pcs+=x.q;totalArea+=a;
+return '<div class="line"><b>'+(i+1)+'</b><span>'+x.q+' pcs</span><span>'+x.wid.toFixed(2)+' x '+x.len.toFixed(2)+'m</span><b>'+a.toFixed(2)+' sqm</b>'+
+'<button class="del" onclick="ceilBulk.splice('+i+',1);render()">X</button></div>'}).join('');
+res.innerHTML='<b>TOTAL: '+pcs+' pcs | Area: '+totalArea.toFixed(2)+' sqm</b>'}
+
+render();
+sb.auth.getSession().then(function(res){if(res.data.session){setUser(res.data.session.user);route='home';render()}});
+</script>
+</body>
+</html>
