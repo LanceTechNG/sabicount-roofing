@@ -7,12 +7,12 @@
 body.light{--bg:#f1f5f9;--card:#fff;--accent:#d97706;--text:#0f172a;--muted:#475569}
 body.blue{--bg:#082f49;--card:#0c4a6e;--accent:#38bdf8;--text:#fff;--muted:#bae6fd}
 body.green{--bg:#052e16;--card:#14532d;--accent:#4ade80;--text:#fff;--muted:#bbf7d0}
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);padding:16px 16px 90px;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);padding:16px 16px 90px;line-height:1.45}
 h1,h2{color:var(--accent)}.sub,.small{color:var(--muted)}
 .tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
-button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;cursor:pointer}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}
 .tab{background:var(--card);color:var(--text);white-space:nowrap}.tab.active{background:var(--accent);color:#000}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
 label{display:block;margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid #94a3b8;border-radius:10px;font-size:16px}
 input[type=color]{height:52px;padding:4px}select{margin-top:8px;background:var(--accent);font-weight:bold}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -31,30 +31,28 @@ input[type=color]{height:52px;padding:4px}select{margin-top:8px;background:var(-
 .link{color:var(--accent);font-weight:bold;cursor:pointer}
 .topbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .iconBtn{background:var(--card);color:var(--text)}
-.shareMain{width:100%;margin-top:16px;background:#22c55e;color:#000;font-size:18px;padding:16px}
+.shareMain{width:100%;margin-top:14px;background:linear-gradient(135deg,#22c55e,#facc15);color:#000;font-size:18px;padding:16px}
 .shareOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99;align-items:flex-end}
-.shareOverlay.open{display:flex}
-.shareSheet{background:#fff;color:#111;width:100%;border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}
-.shareSheet h3{margin:4px 0 14px;font-size:20px}
-.shareOpt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#f1f5f9;color:#111;margin:8px 0;padding:16px;font-size:16px}
-.shareOpt span{font-size:22px}
+.shareOverlay.open{display:flex}.shareSheet{background:#fff;color:#111;width:100%;border-radius:22px 22px 0 0;padding:18px}
+.shareOpt{width:100%;display:flex;gap:12px;text-align:left;background:#f1f5f9;color:#111;margin:8px 0;padding:16px;font-size:16px}
 .shareClose{width:100%;background:#0f172a;color:#fff;margin-top:10px;padding:15px}
-.wa{background:#25d366;color:#000}.copyBtn{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
 .logoBox{border:2px dashed #94a3b8;border-radius:14px;padding:14px;text-align:center;margin-top:10px}
-.logoBox img{width:76px;height:42px;object-fit:contain}
+.logoBox img{width:86px;height:38px;object-fit:contain}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff}
-.paper{background:#fff;color:#111;border:4px solid #facc15;border-radius:14px;padding:18px 14px;margin-top:14px}
-.qTop{display:flex;align-items:center;gap:12px}.qLogo{width:76px;height:42px;flex:0 0 76px;object-fit:contain}
-.qBiz{font-size:21px;font-weight:800;color:#0b2a5b;line-height:1.15}
-.qLine{height:4px;background:#facc15;margin:14px 0 10px}
-.qTitle{background:#facc15;color:#000;text-align:center;font-size:25px;font-weight:900;padding:14px 8px}
-.qMeta{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin:14px 2px;font-size:15px;line-height:1.45}
-.qTable{width:100%;border-collapse:collapse;font-size:14px}
-.qTable th{background:#0b1e3a;color:#facc15;padding:9px 7px;text-align:left;border:1px solid #0b1e3a}
-.qTable td{padding:9px 7px;border:1px solid #94a3b8}
-.qTable .sec{background:#e8edf5;font-weight:800}.qTable .subT{background:#eef2f7;font-weight:800}
-.qTable .grand{background:#0b2a5b;color:#fff;font-weight:900;font-size:16px}
-.qTable .amt{text-align:right;white-space:nowrap}.qThanks{text-align:center;padding:16px 0 4px}
+.paper{background:#fff;color:#111;border:4px solid #facc15;border-radius:14px;padding:10px;margin-top:14px;line-height:1.2}
+.qTop{display:flex;align-items:center;gap:10px}.qLogo{width:86px;height:38px;flex:0 0 86px;object-fit:contain}
+.qBiz{font-size:19px;font-weight:800;color:#0b2a5b;line-height:1.1}
+.qDesc{font-size:13px;font-style:italic;color:#334155;line-height:1.2}
+.qRc{font-size:13px;font-weight:700;line-height:1.2}
+.qLine{height:3px;background:#facc15;margin:7px 0 5px}
+.qTitle{background:#facc15;color:#000;text-align:center;font-size:20px;font-weight:900;padding:7px 5px;line-height:1.15;text-transform:uppercase}
+.qMeta{display:grid;grid-template-columns:1fr 1.1fr;gap:6px;margin:7px 2px;font-size:13px;line-height:1.25}
+.qTable{width:100%;border-collapse:collapse;font-size:13px;line-height:1.15;table-layout:fixed}
+.qTable th{background:#0b1e3a;color:#facc15;padding:4px 5px;text-align:left;border:1px solid #0b1e3a}
+.qTable td{padding:3px 5px;border:1px solid #94a3b8;overflow-wrap:break-word}
+.qTable .sec{background:#e8edf5;font-weight:800;padding:2px 5px}.qTable .subT{background:#eef2f7;font-weight:800}
+.qTable .grand{background:#0b2a5b;color:#fff;font-weight:900;font-size:14px}
+.qTable .amt{text-align:right;white-space:nowrap}.qThanks{text-align:center;padding:6px 0 1px;font-size:13px}
 @media print{body{background:#fff;padding:0}.card{padding:0}.card>*{display:none}.card>.paper{display:block}.shareOverlay{display:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -64,14 +62,16 @@ var sb=window.supabase.createClient('https://gqhnzbnvtreospecwhlq.supabase.co','
 var STOCK_WIDTH=1200,route='intro',current='QUOTATION',user=null,theme='dark';
 var types=['ROOFING SHEETS','TRIMMING','CEILING / CLADDING','QUOTATION'];
 var roof=[],queue=[],trimBulk=[],ceilBulk=[],lastOptHTML='';
-var quote={biz:'LANCEMINIUM Global Ltd.',title:'QUOTATION',client:'Mr. Jerry',site:'Ikoyi, Lagos.',product:'Shingle Tiles',gauge:'0.45mm',colour:'Charcoal Black',
+var quote={biz:'LANCEMINIUM Global Ltd.',desc:'Roofing Master in Africa',rc:'RC: 6973887',title:'ALUMINUM ROOFING QUOTATION',work:'Aluminum - Met-copo',client:'Afunwa Elotanna',site:'Ikoyi, Lagos.',product:'Shingle Tiles',gauge:'0.45mm',colour:'Charcoal Black',
 items:[{name:'Stone-coated Tiles',q:900,p:6000},{name:'Ridge Cap',q:100,p:3000},{name:'Valley Gutter',q:42,p:6000}],
 acc:50000,inst:700000,trans:100000,disc:5000,logo:'',color:'#0b2a5b',accent:'#facc15'};
 var prices={'Aluminum Roofing Sheets':24500,'Stone-coated Tiles':6000,'Shingle Tiles':6000,'Ridge Cap':3000,'Valley Gutter':6000,'Timber 2 x 3':5000,'Timber 2 x 4':6500,'Timber 3 x 4':8000,'Cladding':7500,'Trimming':8025,'Gutter':9000,'Fascia Board':4500,'Roofing Nails':1200,'Sealant / Gum':3500,'Binding Wire':2500,'Water Collector':15000,'Others':0};
-try{var s=JSON.parse(localStorage.getItem('sabicount_v20')||localStorage.getItem('sabicount_v19')||'null');
-if(s){roof=s.roof||[];queue=s.queue||[];trimBulk=s.trimBulk||[];ceilBulk=s.ceilBulk||[];theme=s.theme||'dark';if(s.quote)quote=Object.assign(quote,s.quote)}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem('sabicount_v24')||localStorage.getItem('sabicount_v22')||'null');
+if(s){roof=s.roof||[];queue=s.queue||[];trimBulk=s.trimBulk||[];ceilBulk=s.ceilBulk||[];theme=s.theme||'dark';
+if(s.quote){quote=Object.assign(quote,s.quote);
+if(!quote.desc||quote.desc=='Asaba, Delta State')quote.desc=(quote.addr&&quote.addr!='Asaba, Delta State')?quote.addr:'Roofing Master in Africa'}}}catch(e){}
 document.body.className=theme=='dark'?'':theme;
-function save(){try{localStorage.setItem('sabicount_v20',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
+function save(){try{localStorage.setItem('sabicount_v24',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
 function go(r){route=r;render()}function fmt(n){return '\u20A6'+Number(n||0).toLocaleString('en-NG')}
 function area(w,l,q){return w*l*(q||1)}
 function parseList(id){return document.getElementById(id).value.split(/[, ]+/).map(Number).filter(function(n){return n>0})}
@@ -80,40 +80,29 @@ function appendValue(id,v){if(!v)return;var i=document.getElementById(id);i.valu
 function multiRows(q,a,b){var c=Math.max(q.length,a.length,b.length);
 if((q.length>1&&q.length!=c)||(a.length>1&&a.length!=c)||(b.length>1&&b.length!=c))return null;
 var r=[];for(var i=0;i<c;i++)r.push({q:q.length==1?q[0]:q[i],a:a.length==1?a[0]:a[i],b:b.length==1?b[0]:b[i]});return r}
-function summaryText(){var t='SabiCount Roofing - Material Summary\n';
+function summaryText(){var t='SabiCount Roofing Summary\n';
 if(roof.length){var m=0,p=0;roof.forEach(function(x){m+=x.q*x.len;p+=x.q});t+='ROOFING: '+m.toFixed(2)+'m | '+p+' pcs\n'}
-if(trimBulk.length)trimBulk.forEach(function(x,i){t+=(i+1)+'. Trimming '+x.q+' x '+x.len+'m x '+x.wid+'mm\n'});
-if(ceilBulk.length){var a=0;ceilBulk.forEach(function(x){a+=area(x.wid,x.len,x.q)});t+='CEILING AREA: '+a.toFixed(2)+' sqm\n'}return t}
+trimBulk.forEach(function(x,i){t+=(i+1)+'. Trimming '+x.q+' x '+x.len+'m x '+x.wid+'mm\n'});
+if(ceilBulk.length){var a=0;ceilBulk.forEach(function(x){a+=area(x.wid,x.len,x.q)});t+='CEILING: '+a.toFixed(2)+' sqm\n'}return t}
 function shareButtons(){return '<button class="shareMain" onclick="openShare(\'summary\')">SHARE</button>'}
-function openShare(kind){window._shareKind=kind;var o=document.getElementById('shareOverlay');if(o)o.classList.add('open')}
-function closeShare(){var o=document.getElementById('shareOverlay');if(o)o.classList.remove('open')}
+function openShare(k){window._shareKind=k;document.getElementById('shareOverlay').classList.add('open')}
+function closeShare(){document.getElementById('shareOverlay').classList.remove('open')}
 function shareMenuHTML(){return '<div class="shareOverlay" id="shareOverlay" onclick="if(event.target==this)closeShare()"><div class="shareSheet"><h3>Share</h3>'+
-'<button class="shareOpt" onclick="doShareOption(\'whatsapp\')"><span>💬</span> WhatsApp</button>'+
-'<button class="shareOpt" onclick="doShareOption(\'copy\')"><span>📋</span> Copy Text</button>'+
-'<button class="shareOpt" onclick="doShareOption(\'pdf\')"><span>📄</span> PDF / Save as PDF</button>'+
-'<button class="shareOpt" onclick="doShareOption(\'gallery\')"><span>🖼️</span> Download to Gallery</button>'+
-'<button class="shareOpt" onclick="doShareOption(\'image\')"><span>📤</span> Share Image</button>'+
-'<button class="shareOpt" onclick="doShareOption(\'print\')"><span>🖨️</span> Print</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'whatsapp\')">💬 WhatsApp</button><button class="shareOpt" onclick="doShareOption(\'copy\')">📋 Copy Text</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'pdf\')">📄 PDF / Save as PDF</button><button class="shareOpt" onclick="doShareOption(\'gallery\')">🖼️ Download to Gallery</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'image\')">📤 Share Image</button><button class="shareOpt" onclick="doShareOption(\'print\')">🖨️ Print</button>'+
 '<button class="shareClose" onclick="closeShare()">Cancel</button></div></div>'}
-function doShareOption(opt){closeShare();
-if(window._shareKind=='quote'){
-if(opt=='whatsapp')shareQuote();else if(opt=='copy')copyQuote();
-else if(opt=='pdf')printQuote();else if(opt=='gallery')downloadQuoteImage();
-else if(opt=='image')shareQuoteImage();else if(opt=='print')window.print();
-}else{
-if(opt=='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank');
-else if(opt=='copy')copyText(summaryText());
-else if(opt=='pdf'||opt=='print')window.print();
-else if(opt=='gallery'||opt=='image')alert('Open QUOTATION tab to download/share quotation image');
-}}
-function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('Copied')}).catch(function(){fallbackCopy(txt)})}else fallbackCopy(txt)}
+function doShareOption(o){closeShare();
+if(window._shareKind=='quote'){if(o=='whatsapp')shareQuote();else if(o=='copy')copyQuote();else if(o=='pdf')printQuote();else if(o=='gallery')downloadQuoteImage();else if(o=='image')shareQuoteImage();else window.print()}
+else{if(o=='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank');else if(o=='copy')copyText(summaryText());else if(o=='pdf'||o=='print')window.print();else alert('Open QUOTATION for image')}}
+function copyText(txt){if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('Copied')}).catch(function(){fallbackCopy(txt)})}else fallbackCopy(txt)}
 function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('Copied')}catch(e){alert(txt)}ta.remove()}
-function render(){var root=document.getElementById('root');
-if(route=='intro')root.innerHTML=introHTML();else if(route=='login')root.innerHTML=loginHTML();
-else if(route=='register')root.innerHTML=registerHTML();else if(route=='forgot')root.innerHTML=forgotHTML();
-else if(route=='settings')root.innerHTML=settingsHTML()+shareMenuHTML();
-else{root.innerHTML=homeHTML()+shareMenuHTML();if(current=='TRIMMING')renderTrim();if(current=='CEILING / CLADDING')renderCeil()}save()}
-function introHTML(){return '<div class="sub">by LanceTechNG</div><h1 class="hero">SabiCount Roofing</h1><p class="sub">Roofing, trimming, ceiling/cladding and professional quotation.</p><div class="card"><div class="feature"><b>ROOFING SHEETS</b></div><div class="feature"><b>TRIMMING + OPTIMIZATION</b></div><div class="feature"><b>QUOTATION + LOGO + PDF</b></div></div><button class="optBtn" onclick="go(\'register\')">GET STARTED</button><button class="ghost" onclick="go(\'login\')">LOGIN</button>'}
+function render(){var r=document.getElementById('root');
+if(route=='intro')r.innerHTML=introHTML();else if(route=='login')r.innerHTML=loginHTML();
+else if(route=='register')r.innerHTML=registerHTML();else if(route=='forgot')r.innerHTML=forgotHTML();
+else if(route=='settings')r.innerHTML=settingsHTML()+shareMenuHTML();
+else{r.innerHTML=homeHTML()+shareMenuHTML();if(current=='TRIMMING')renderTrim();if(current=='CEILING / CLADDING')renderCeil()}save()}
+function introHTML(){return '<div class="sub">by LanceTechNG</div><h1 class="hero">SabiCount Roofing</h1><p class="sub">Roofing, trimming, ceiling/cladding and quotation.</p><div class="card"><div class="feature"><b>ROOFING SHEETS</b></div><div class="feature"><b>TRIMMING + OPTIMIZATION</b></div><div class="feature"><b>QUOTATION + LOGO + PDF</b></div></div><button class="optBtn" onclick="go(\'register\')">GET STARTED</button><button class="ghost" onclick="go(\'login\')">LOGIN</button>'}
 function loginHTML(){return '<h1>Welcome Back</h1><div class="card"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doLogin()">LOGIN</button><p class="small"><span class="link" onclick="go(\'forgot\')">Forgot password?</span></p><p class="small">No account? <span class="link" onclick="go(\'register\')">Register</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
 function registerHTML(){return '<h1>Create Account</h1><div class="card"><label>Full Name</label><input id="name"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doRegister()">REGISTER</button><p class="small">Already have account? <span class="link" onclick="go(\'login\')">Login</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
 function forgotHTML(){return '<h1>Forgot Password</h1><div class="card"><label>Email</label><input id="email" type="email"><button class="optBtn" onclick="doForgot()">SEND RESET LINK</button></div><button class="ghost" onclick="go(\'login\')">Back</button>'}
@@ -121,25 +110,22 @@ async function doRegister(){var nm=document.getElementById('name').value.trim(),
 if(!nm||!em||pw.length<6){alert('Fill name, email, password min 6');return}
 var meta={};meta.full_name=nm;var opts={};opts.data=meta;var payload={};payload.email=em;payload.password=pw;payload.options=opts;
 var res=await sb.auth.signUp(payload);if(res.error){alert(res.error.message);return}
-if(res.data.session){setUser(res.data.user);go('home')}else{alert('Check email to confirm');go('login')}}
+if(res.data.session){setUser(res.data.user);go('home')}else{alert('Check email');go('login')}}
 async function doLogin(){var res=await sb.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
 if(res.error){alert(res.error.message);return}setUser(res.data.user);go('home')}
 async function doForgot(){var em=document.getElementById('email').value.trim();if(!em){alert('Enter email');return}
-var res=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.href});
-if(res.error){alert(res.error.message);return}alert('Reset link sent');go('login')}
+var res=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.href});if(res.error){alert(res.error.message);return}alert('Reset link sent');go('login')}
 async function doLogout(){await sb.auth.signOut();user=null;go('intro')}
 function setUser(u){var nm=u.email;if(u.user_metadata&&u.user_metadata.full_name)nm=u.user_metadata.full_name;
-user={id:u.id,email:u.email,name:nm};var prof={};prof.id=user.id;prof.full_name=user.name;prof.email=user.email;
-sb.from('profiles').upsert(prof).then(function(){})}
-async function saveProject(){if(!user){alert('Login first');return}
-var title=prompt('Project title',quote.client||'Roofing Project');if(!title)return;
+user={id:u.id,email:u.email,name:nm};var prof={};prof.id=user.id;prof.full_name=user.name;prof.email=user.email;sb.from('profiles').upsert(prof).then(function(){})}
+async function saveProject(){if(!user){alert('Login first');return}var title=prompt('Project title',quote.client||'Roofing Project');if(!title)return;
 var d={};d.roof=roof;d.trimBulk=trimBulk;d.ceilBulk=ceilBulk;d.quote=quote;d.current=current;
 var row={};row.user_id=user.id;row.title=title;row.data=d;
-var res=await sb.from('projects').insert(row);if(res.error){alert(res.error.message);return}alert('Project saved')}
+var res=await sb.from('projects').insert(row);if(res.error){alert(res.error.message);return}alert('Saved')}
 async function loadHistory(){var box=document.getElementById('historyList');box.innerHTML='Loading...';
 var res=await sb.from('projects').select('*').order('created_at',{ascending:false});
 if(res.error){box.innerHTML=res.error.message;return}window._projects=res.data;
-box.innerHTML=res.data.map(function(p,i){return '<div class="sheet"><b>'+p.title+'</b><br><span class="small">'+new Date(p.created_at).toLocaleString()+'</span><button class="optBtn" onclick="openProject('+i+')">OPEN</button><button class="danger" onclick="deleteProject('+i+')">DELETE</button></div>'}).join('')||'No saved project'}
+box.innerHTML=res.data.map(function(p,i){return '<div class="sheet"><b>'+p.title+'</b><br><span class="small">'+new Date(p.created_at).toLocaleString()+'</span><button class="optBtn" onclick="openProject('+i+')">OPEN</button><button class="danger" onclick="deleteProject('+i+')">DELETE</button></div>'}).join('')||'No project'}
 function openProject(i){var d=window._projects[i].data||{};roof=d.roof||[];trimBulk=d.trimBulk||[];ceilBulk=d.ceilBulk||[];if(d.quote)quote=Object.assign(quote,d.quote);current=d.current||'QUOTATION';queue=[];if(trimBulk.length)runOptimization();go('home')}
 async function deleteProject(i){if(!confirm('Delete?'))return;await sb.from('projects').delete().eq('id',window._projects[i].id);loadHistory()}
 function homeHTML(){var tabs=types.map(function(t){return '<button class="tab '+(t==current?'active':'')+'" onclick="current=\''+t+'\';render()">'+t+'</button>'}).join('');
@@ -148,17 +134,15 @@ return '<div class="topbar"><div><h1>SabiCount Roofing</h1><div class="sub">Welc
 function settingsHTML(){return '<h1>Settings</h1><div class="card"><h2>Theme</h2><select onchange="setTheme(this.value)"><option value="dark" '+(theme=='dark'?'selected':'')+'>Dark / Gold</option><option value="light" '+(theme=='light'?'selected':'')+'>Light</option><option value="blue" '+(theme=='blue'?'selected':'')+'>Blue</option><option value="green" '+(theme=='green'?'selected':'')+'>Green</option></select></div><div class="card"><button class="optBtn" onclick="saveProject()">SAVE PROJECT</button>'+shareButtons()+'<button class="ghost" onclick="loadHistory()">HISTORY</button><div id="historyList"></div></div><div class="card"><p class="small">'+(user?user.name+'<br>'+user.email:'')+'</p><button class="danger" onclick="doLogout()">LOGOUT</button></div><button class="ghost" onclick="go(\'home\')">Back Home</button>'}
 function setTheme(t){theme=t;document.body.className=t=='dark'?'':t;render()}
 function roofingHTML(){var m=0,p=0;roof.forEach(function(x){m+=x.q*x.len;p+=x.q});var locked=queue.length>0;
-var lines=roof.map(function(x,i){return '<div class="line"><b>'+(i+1)+'</b><input type="number" value="'+x.q+'" onchange="roof['+i+'].q=parseFloat(this.value)||0;render()"><input type="number" step="0.01" value="'+x.len+'" onchange="roof['+i+'].len=parseFloat(this.value)||0;render()"><b>'+(x.q*x.len).toFixed(2)+'m</b><button class="del" onclick="roof.splice('+i+',1);render()">X</button></div>'}).join('')||'<p class="small">No lengths yet</p>';
+var lines=roof.map(function(x,i){return '<div class="line"><b>'+(i+1)+'</b><input type="number" value="'+x.q+'" onchange="roof['+i+'].q=parseFloat(this.value)||0;render()"><input type="number" step="0.01" value="'+x.len+'" onchange="roof['+i+'].len=parseFloat(this.value)||0;render()"><b>'+(x.q*x.len).toFixed(2)+'m</b><button class="del" onclick="roof.splice('+i+',1);render()">X</button></div>'}).join('')||'<p class="small">No lengths</p>';
 return '<div class="card"><h2>ROOFING SHEETS</h2><div class="live">LIVE: '+m.toFixed(2)+'m | '+p+' pcs</div><div class="row"><div><label>Pieces</label><input id="qty" value="'+(locked?queue[0]:'')+'" '+(locked?'disabled':'')+'></div><div><label>Length (m)</label><input id="len" type="number" step="0.01"></div></div><button class="add" onclick="addRoof()">+ Add</button>'+(locked?'<button class="danger" onclick="queue=[];render()">Cancel Bulk</button>':'')+'<h3>Summary</h3>'+lines+'<div class="result"><b>GRAND: '+m.toFixed(2)+'m | '+p+' pcs</b></div>'+shareButtons()+'<button class="danger" onclick="if(confirm(\'Clear?\')){roof=[];queue=[];render()}">Clear</button></div>'}
 function addRoof(){var len=parseFloat(document.getElementById('len').value)||0;if(!len){alert('Type length');return}var q;
-if(queue.length)q=queue.shift();else{var pieces=parseQty('qty');if(!pieces.length){alert('Type Pieces');return}q=pieces.shift();queue=pieces}
-roof.push({q:q,len:len});render()}
+if(queue.length)q=queue.shift();else{var pieces=parseQty('qty');if(!pieces.length){alert('Type Pieces');return}q=pieces.shift();queue=pieces}roof.push({q:q,len:len});render()}
 function lengthOptions(){var h='<option value="">Length</option>';for(var i=1;i<=10;i+=0.5)h+='<option value="'+i+'">'+i+'m</option>';return h}
 function trimWidthOptions(){var h='<option value="">Width</option>';for(var i=80;i<=1000;i+=10)h+='<option value="'+i+'">'+i+'mm</option>';return h}
 function ceilWidthOptions(){var h='<option value="">Width</option>';for(var i=0.10;i<=1.201;i+=0.05){var v=i.toFixed(2);h+='<option value="'+v+'">'+v+'m</option>'}return h}
 function trimmingHTML(){return '<div class="card"><h2>TRIMMING</h2><div class="row3"><div><label>Qty</label><input id="tQty"></div><div><label>Length</label><input id="tLen"><select onchange="appendValue(\'tLen\',this.value);this.value=\'\'">'+lengthOptions()+'</select></div><div><label>Width mm</label><input id="tWid"><select onchange="appendValue(\'tWid\',this.value);this.value=\'\'">'+trimWidthOptions()+'</select></div></div><button class="optBtn" onclick="calculateTrimming()">CALCULATE</button><div id="trimList"></div><div class="result" id="trimResult"></div><div>'+lastOptHTML+'</div>'+shareButtons()+'<button class="danger" onclick="if(confirm(\'Clear?\')){trimBulk=[];lastOptHTML=\'\';render()}">Clear</button></div>'}
-function calculateTrimming(){var rows=multiRows(parseQty('tQty'),parseList('tLen'),parseList('tWid'));
-if(!rows){alert('Fill Qty, Length, Width');return}rows.forEach(function(r){trimBulk.push({q:r.q,len:r.a,wid:r.b})});runOptimization();render()}
+function calculateTrimming(){var rows=multiRows(parseQty('tQty'),parseList('tLen'),parseList('tWid'));if(!rows){alert('Fill Qty, Length, Width');return}rows.forEach(function(r){trimBulk.push({q:r.q,len:r.a,wid:r.b})});runOptimization();render()}
 function trimCalc(x){var per=Math.max(1,Math.floor((STOCK_WIDTH+0.1)/x.wid));return{per:per,sheets:Math.ceil(x.q/per),area:area(x.wid/1000,x.len,x.q)}}
 function renderTrim(){var box=document.getElementById('trimList'),res=document.getElementById('trimResult');if(!box)return;
 if(!trimBulk.length){res.innerHTML='List empty';return}var sheets=0,totalArea=0,pcs=0,metres=0;
@@ -169,8 +153,7 @@ function runOptimization(){if(!trimBulk.length){lastOptHTML='';return}var groups
 trimBulk.forEach(function(x){if(!groups[x.len])groups[x.len]=[];for(var i=0;i<x.q;i++)groups[x.len].push(x.wid);normal+=trimCalc(x).sheets});
 var html='',opt=0,wasteTotal=0;
 Object.keys(groups).forEach(function(len){var pieces=groups[len].sort(function(a,b){return b-a}),sheets=[];
-pieces.forEach(function(w){var placed=false;for(var i=0;i<sheets.length;i++){var used=sheets[i].reduce(function(a,b){return a+b},0);
-if(used+w<=STOCK_WIDTH+0.1){sheets[i].push(w);placed=true;break}}if(!placed)sheets.push([w])});
+pieces.forEach(function(w){var placed=false;for(var i=0;i<sheets.length;i++){var used=sheets[i].reduce(function(a,b){return a+b},0);if(used+w<=STOCK_WIDTH+0.1){sheets[i].push(w);placed=true;break}}if(!placed)sheets.push([w])});
 html+='<h3>Length '+len+'m</h3>';sheets.forEach(function(parts,i){opt++;var used=parts.reduce(function(a,b){return a+b},0),waste=Math.max(0,STOCK_WIDTH-used);wasteTotal+=waste;
 var bar=parts.map(function(w){return '<div class="part" style="width:'+(w/STOCK_WIDTH*100)+'%">'+w+'</div>'}).join('');
 if(waste)bar+='<div class="waste" style="width:'+(waste/STOCK_WIDTH*100)+'%">'+waste+'</div>';
@@ -178,45 +161,58 @@ html+='<div class="sheet"><b>Sheet '+(i+1)+':</b> '+parts.join(' + ')+' = '+used
 lastOptHTML='<div class="result"><b>OPTIMIZATION:</b> Normal '+normal+' | Optimized '+opt+' | Saved '+Math.max(0,normal-opt)+' | Waste '+wasteTotal+'mm</div>'+html}
 function ceilingHTML(){return '<div class="card"><h2>CEILING / CLADDING</h2><div class="row3"><div><label>Qty</label><input id="cQty"></div><div><label>Width m</label><input id="cWid"><select onchange="appendValue(\'cWid\',this.value);this.value=\'\'">'+ceilWidthOptions()+'</select></div><div><label>Length</label><input id="cLen"><select onchange="appendValue(\'cLen\',this.value);this.value=\'\'">'+lengthOptions()+'</select></div></div><button class="optBtn" onclick="calculateCeiling()">CALCULATE</button><div id="ceilList"></div><div class="result" id="ceilResult"></div>'+shareButtons()+'<button class="danger" onclick="if(confirm(\'Clear?\')){ceilBulk=[];render()}">Clear</button></div>'}
 function calculateCeiling(){var widths=parseList('cWid').map(function(w){return w>=10?w/1000:w>2?w/100:w});
-var rows=multiRows(parseQty('cQty'),widths,parseList('cLen'));if(!rows){alert('Fill Qty, Width, Length');return}
-rows.forEach(function(r){ceilBulk.push({q:r.q,wid:r.a,len:r.b})});render()}
+var rows=multiRows(parseQty('cQty'),widths,parseList('cLen'));if(!rows){alert('Fill Qty, Width, Length');return}rows.forEach(function(r){ceilBulk.push({q:r.q,wid:r.a,len:r.b})});render()}
 function renderCeil(){var box=document.getElementById('ceilList'),res=document.getElementById('ceilResult');if(!box)return;
 if(!ceilBulk.length){res.innerHTML='List empty';return}var pcs=0,totalArea=0;
 box.innerHTML=ceilBulk.map(function(x,i){var a=area(x.wid,x.len,x.q);pcs+=x.q;totalArea+=a;
 return '<div class="line"><b>'+(i+1)+'</b><span>'+x.q+' pcs</span><span>'+x.wid.toFixed(2)+' x '+x.len.toFixed(2)+'m</span><b>'+a.toFixed(2)+' sqm</b><button class="del" onclick="ceilBulk.splice('+i+',1);render()">X</button></div>'}).join('');
 res.innerHTML='<b>TOTAL: '+pcs+' pcs | '+totalArea.toFixed(2)+' sqm</b>'}
-function qTotal(){var m=0;quote.items.forEach(function(x){m+=(x.q||0)*(x.p||0)});
-var sub=m+(+quote.acc||0)+(+quote.inst||0)+(+quote.trans||0);return{mat:m,sub:sub,final:sub-(+quote.disc||0)}}
+function qTotal(){var m=0;quote.items.forEach(function(x){m+=(x.q||0)*(x.p||0)});var sub=m+(+quote.acc||0)+(+quote.inst||0)+(+quote.trans||0);return{mat:m,sub:sub,final:sub-(+quote.disc||0)}}
 function setQ(k,v){quote[k]=v;save()}function setDesign(c,a){quote.color=c;quote.accent=a;render()}
-function readLogo(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){quote.logo=r.result;render()};r.readAsDataURL(f)}
-function defaultLogo(){return '<svg class="qLogo" viewBox="0 0 76 42"><polygon points="4,38 28,4 38,38" fill="#1d4ed8"/><polygon points="24,38 40,10 52,38" fill="#dc2626"/><polygon points="42,38 54,18 72,38" fill="#1d4ed8"/></svg>'}
+function readLogo(input){var f=input.files[0];if(!f)return;var img=new Image();var url=URL.createObjectURL(f);
+img.onload=function(){var c=document.createElement('canvas');c.width=img.width;c.height=img.height;var ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+var d=ctx.getImageData(0,0,c.width,c.height),p=d.data,minX=c.width,minY=c.height,maxX=0,maxY=0;
+for(var y=0;y<c.height;y++)for(var x=0;x<c.width;x++){var i=(y*c.width+x)*4;
+if(p[i]>242&&p[i+1]>242&&p[i+2]>242)p[i+3]=0;else{if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y}}
+ctx.putImageData(d,0,0);if(maxX<=minX){quote.logo=c.toDataURL('image/png');render();return}
+var out=document.createElement('canvas');out.width=maxX-minX+1;out.height=maxY-minY+1;
+out.getContext('2d').drawImage(c,minX,minY,out.width,out.height,0,0,out.width,out.height);
+quote.logo=out.toDataURL('image/png');URL.revokeObjectURL(url);render()};img.src=url}
+function defaultLogo(){return '<svg class="qLogo" viewBox="0 0 86 38"><defs><clipPath id="lg"><polygon points="1,37 27,1 85,37"/></clipPath></defs><g clip-path="url(#lg)"><rect x="-12" y="0" width="15" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="3" y="0" width="13" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="16" y="0" width="13" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="29" y="0" width="13" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="42" y="0" width="12" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="54" y="0" width="12" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="66" y="0" width="11" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="77" y="0" width="20" height="38" fill="#0000ff" transform="skewX(-28)"/></g></svg>'}
 function quotationHTML(){var t=qTotal();
 var opts='<option value="">+ Add from Stock</option>'+Object.keys(prices).map(function(k){return '<option>'+k+'</option>'}).join('');
-var items=quote.items.map(function(x,i){return '<div class="qline"><input value="'+x.name+'" onchange="quote.items['+i+'].name=this.value;save()"><input type="number" value="'+x.q+'" onchange="quote.items['+i+'].q=parseFloat(this.value)||0;render()"><input type="number" value="'+x.p+'" onchange="quote.items['+i+'].p=parseFloat(this.value)||0;render()"><button class="del" onclick="quote.items.splice('+i+',1);render()">X</button></div><p class="small">'+fmt(x.q*x.p)+'</p>'}).join('')||'<p class="small">No materials yet</p>';
+var items=quote.items.map(function(x,i){return '<div class="qline"><input value="'+x.name+'" onchange="quote.items['+i+'].name=this.value;save()"><input type="number" value="'+x.q+'" onchange="quote.items['+i+'].q=parseFloat(this.value)||0;render()"><input type="number" value="'+x.p+'" onchange="quote.items['+i+'].p=parseFloat(this.value)||0;render()"><button class="del" onclick="quote.items.splice('+i+',1);render()">X</button></div><p class="small">'+fmt(x.q*x.p)+'</p>'}).join('')||'<p class="small">No materials</p>';
 var presets=[['#0b2a5b','#facc15'],['#052e16','#22c55e'],['#7f1d1d','#facc15'],['#581c87','#ec4899'],['#082f49','#38bdf8'],['#111827','#facc15'],['#831843','#fb7185'],['#134e4a','#2dd4bf']];
 var sw=presets.map(function(p){return '<button class="sw" style="background:linear-gradient(135deg,'+p[0]+' 50%,'+p[1]+' 50%)" onclick="setDesign(\''+p[0]+'\',\''+p[1]+'\')"></button>'}).join('');
 var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-var rows=quote.items.length?quote.items.map(function(x){return '<tr><td>'+x.name+'</td><td>'+x.q+'</td><td>'+fmt(x.p)+'</td><td class="amt"><b>'+fmt(x.q*x.p)+'</b></td></tr>'}).join(''):'<tr><td colspan="4" style="text-align:center">- No materials yet -</td></tr>';
+var rows=quote.items.length?quote.items.map(function(x){return '<tr><td>'+x.name+'</td><td>'+x.q+'</td><td>'+fmt(x.p)+'</td><td class="amt"><b>'+fmt(x.q*x.p)+'</b></td></tr>'}).join(''):'<tr><td colspan="4" style="text-align:center">- No materials -</td></tr>';
 return '<div class="card"><h2>QUOTATION</h2>'+
 '<label>Business Name</label><input value="'+quote.biz+'" onchange="setQ(\'biz\',this.value);render()">'+
-'<div class="logoBox">'+(quote.logo?'<img src="'+quote.logo+'"><br><button class="danger" onclick="quote.logo=\'\';render()">Remove Logo</button>':'<b>Add Your Logo</b><p class="small">E go enter top-left, same small size</p>')+'<input type="file" accept="image/*" onchange="readLogo(this)"></div>'+
+'<label>Company Description (wetin company dey do)</label><input value="'+quote.desc+'" placeholder="e.g. Roofing Master in Africa" onchange="setQ(\'desc\',this.value);render()">'+
+'<label>RC Number</label><input value="'+quote.rc+'" onchange="setQ(\'rc\',this.value);render()">'+
+'<div class="logoBox">'+(quote.logo?'<img src="'+quote.logo+'"><br><button class="danger" onclick="quote.logo=\'\';render()">Remove Logo</button>':'<b>Your Logo</b><p class="small">Upload logo, white go comot, e go fit box 86 x 38.</p>')+'<input type="file" accept="image/*" onchange="readLogo(this)"></div>'+
 '<h3>Custom Design</h3><div class="swatches">'+sw+'</div>'+
 '<div class="row"><div><label>Main Color</label><input type="color" value="'+quote.color+'" onchange="quote.color=this.value;render()"></div><div><label>Accent Color</label><input type="color" value="'+quote.accent+'" onchange="quote.accent=this.value;render()"></div></div>'+
+'<label>Yellow Box Title (editable)</label><input value="'+quote.title+'" onchange="setQ(\'title\',this.value);render()">'+
+'<select onchange="if(this.value){quote.title=this.value;render()}"><option value="">Choose Title</option><option>ALUMINUM ROOFING QUOTATION</option><option>STONE TILE QUOTATION</option><option>WOOD QUOTATION</option><option>SKELETON QUOTATION</option><option>QUOTATION</option></select>'+
+'<label>Work (editable)</label><input value="'+quote.work+'" onchange="setQ(\'work\',this.value);render()">'+
+'<select onchange="if(this.value){quote.work=this.value;render()}"><option value="">Choose Work</option><option>Aluminum - Met-copo</option><option>Stone Tile</option><option>Wood</option><option>Skeleton</option><option>Ceiling / Cladding</option></select>'+
 '<label>Client Name</label><input value="'+quote.client+'" onchange="setQ(\'client\',this.value);render()">'+
 '<label>Site</label><input value="'+quote.site+'" onchange="setQ(\'site\',this.value);render()">'+
 '<div class="row"><div><label>Product</label><input value="'+quote.product+'" onchange="setQ(\'product\',this.value);render()"></div><div><label>Gauge</label><input value="'+quote.gauge+'" onchange="setQ(\'gauge\',this.value);render()"></div></div>'+
 '<label>Colour</label><input value="'+quote.colour+'" onchange="setQ(\'colour\',this.value);render()">'+
 '<select onchange="addPreset(this.value);this.value=\'\'">'+opts+'</select>'+
-'<button class="ghost" onclick="importCalc()">IMPORT CALCULATION</button><h3>Materials: Item | Qty | Unit Price</h3>'+items+
+'<button class="ghost" onclick="importCalc()">IMPORT CALCULATION</button><h3>Materials</h3>'+items+
 '<button class="add" onclick="quote.items.push({name:\'\',q:1,p:0});render()">+ Add Item</button>'+
 '<div class="row"><div><label>Accessories</label><input type="number" value="'+quote.acc+'" onchange="quote.acc=parseFloat(this.value)||0;render()"></div><div><label>Installation</label><input type="number" value="'+quote.inst+'" onchange="quote.inst=parseFloat(this.value)||0;render()"></div></div>'+
 '<div class="row"><div><label>Transport</label><input type="number" value="'+quote.trans+'" onchange="quote.trans=parseFloat(this.value)||0;render()"></div><div><label>Discount</label><input type="number" value="'+quote.disc+'" onchange="quote.disc=parseFloat(this.value)||0;render()"></div></div>'+
 '<div class="paper" id="qPaper" style="border-color:'+quote.accent+'">'+
-'<div class="qTop">'+(quote.logo?'<img class="qLogo" src="'+quote.logo+'">':defaultLogo())+'<div class="qBiz" style="color:'+quote.color+'">'+quote.biz+'</div></div>'+
+'<div class="qTop">'+(quote.logo?'<img class="qLogo" src="'+quote.logo+'">':defaultLogo())+'<div><div class="qBiz" style="color:'+quote.color+'">'+quote.biz+'</div><div class="qDesc">'+quote.desc+'</div><div class="qRc">'+quote.rc+'</div></div></div>'+
 '<div class="qLine" style="background:'+quote.accent+'"></div><div class="qTitle" style="background:'+quote.accent+'">'+quote.title+'</div>'+
 '<div class="qMeta"><div><b>Client:</b> '+quote.client+'<br><b>Site:</b> '+quote.site+'<br><b>Date:</b> '+today+'</div>'+
-'<div><b>Product:</b> '+quote.product+'<br><b>Gauge:</b> '+quote.gauge+'<br><b>Colour:</b> '+quote.colour+'</div></div>'+
-'<table class="qTable"><tr><th style="background:'+quote.color+';color:'+quote.accent+'">Item</th><th style="background:'+quote.color+';color:'+quote.accent+'">Qty</th><th style="background:'+quote.color+';color:'+quote.accent+'">Unit Price</th><th style="background:'+quote.color+';color:'+quote.accent+';text-align:right">Amount</th></tr>'+
+'<div><b>Work:</b> '+quote.work+'<br><b>Product:</b> '+quote.product+'<br><b>Gauge:</b> '+quote.gauge+'<br><b>Colour:</b> '+quote.colour+'</div></div>'+
+'<table class="qTable"><colgroup><col style="width:36%"><col style="width:12%"><col style="width:22%"><col style="width:30%"></colgroup>'+
+'<tr><th style="background:'+quote.color+';color:'+quote.accent+'">Item</th><th style="background:'+quote.color+';color:'+quote.accent+'">Qty</th><th style="background:'+quote.color+';color:'+quote.accent+'">Unit Price</th><th style="background:'+quote.color+';color:'+quote.accent+';text-align:right">Amount</th></tr>'+
 '<tr><td class="sec" colspan="4">MATERIALS</td></tr>'+rows+
 '<tr><td class="subT" colspan="3">Sub Total - Materials</td><td class="subT amt">'+fmt(t.mat)+'</td></tr>'+
 '<tr><td colspan="3">Accessories</td><td class="amt">'+fmt(quote.acc)+'</td></tr>'+
@@ -224,42 +220,4 @@ return '<div class="card"><h2>QUOTATION</h2>'+
 '<tr><td colspan="3">Transport</td><td class="amt">'+fmt(quote.trans)+'</td></tr>'+
 '<tr><td class="subT" colspan="3">Sub Total</td><td class="subT amt">'+fmt(t.sub)+'</td></tr>'+
 '<tr><td colspan="3">Discount</td><td class="amt">- '+fmt(quote.disc)+'</td></tr>'+
-'<tr><td class="grand" colspan="3" style="background:'+quote.color+'">Grand Total</td><td class="grand amt" style="background:'+quote.color+'">'+fmt(t.final)+'</td></tr></table>'+
-'<div class="qThanks">Thank you for your patronage.</div></div>'+
-'<button class="shareMain" onclick="openShare(\'quote\')">SHARE</button>'+
-'<button class="optBtn" onclick="saveProject()">SAVE QUOTATION / PROJECT</button>'+
-'<button class="danger" onclick="clearQuote()">Clear Quotation</button></div>'}
-function addPreset(name){if(!name)return;quote.items.push({name:name,q:1,p:prices[name]||0});render()}
-function importCalc(){var m=0;roof.forEach(function(x){m+=x.q*x.len});
-if(m)quote.items.push({name:'Aluminum Roofing Sheets ('+m.toFixed(2)+'m)',q:+m.toFixed(2),p:0});
-trimBulk.forEach(function(x){quote.items.push({name:'Trimming '+x.len+'m x '+x.wid+'mm',q:x.q,p:8025})});
-ceilBulk.forEach(function(x){quote.items.push({name:'Ceiling/Cladding',q:x.q,p:7500})});
-if(!m&&!trimBulk.length&&!ceilBulk.length){alert('No calculation');return}render()}
-function quoteText(){var t=qTotal(),txt='*'+quote.biz+'*\n*QUOTATION*\n\nClient: '+quote.client+'\nSite: '+quote.site+'\nProduct: '+quote.product+' | '+quote.gauge+' | '+quote.colour+'\n\n';
-quote.items.forEach(function(x){txt+='- '+x.name+' - '+x.q+' x '+fmt(x.p)+' = '+fmt(x.q*x.p)+'\n'});
-txt+='\nMaterials: '+fmt(t.mat)+'\nAccessories: '+fmt(quote.acc)+'\nInstallation: '+fmt(quote.inst)+'\nTransport: '+fmt(quote.trans)+'\nDiscount: -'+fmt(quote.disc)+'\n*GRAND TOTAL: '+fmt(t.final)+'*\n\nThank you for your patronage.';return txt}
-function copyQuote(){copyText(quoteText())}
-function shareQuote(){window.open('https://wa.me/?text='+encodeURIComponent(quoteText()),'_blank')}
-function printQuote(){alert('Choose Save as PDF');setTimeout(function(){window.print()},300)}
-function quoteCanvas(){var el=document.getElementById('qPaper');if(!el){alert('Quotation preview no dey');return Promise.reject()}
-if(typeof html2canvas=='undefined'){alert('Image tool never load. Check internet, refresh.');return Promise.reject()}
-return html2canvas(el,{scale:2,useCORS:true,allowTaint:true,backgroundColor:'#ffffff',logging:false})}
-function downloadQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){
-if(!blob){alert('Image fail, try Share Image');return}
-var url=URL.createObjectURL(blob);var a=document.createElement('a');
-a.href=url;a.download='quotation-'+(quote.client||'client').replace(/[^a-z0-9]/gi,'_')+'.png';
-document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(url)},3000);
-alert('Downloaded. Check Gallery / Downloads')},'image/png')}).catch(function(e){alert('Download fail: '+(e&&e.message?e.message:e))})}
-function shareQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){
-if(!blob){alert('Image fail');return}
-var file;try{file=new File([blob],'quotation.png',{type:'image/png'})}catch(e){file=null}
-if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-navigator.share({files:[file],title:'Quotation',text:quoteText()}).catch(function(){})
-}else{alert('Share Image no support for this browser, I go download am instead');downloadQuoteImage()}
-},'image/png')}).catch(function(e){alert('Share fail: '+(e&&e.message?e.message:e))})}
-function clearQuote(){if(confirm('Clear quotation?')){var biz=quote.biz,logo=quote.logo,color=quote.color,accent=quote.accent;
-quote={biz:biz,title:'QUOTATION',client:'',site:'',product:'',gauge:'0.45mm',colour:'Charcoal Black',items:[],acc:0,inst:0,trans:0,disc:0,logo:logo,color:color,accent:accent};render()}}
-render();
-sb.auth.getSession().then(function(res){if(res.data.session){setUser(res.data.session.user);route='home';render()}});
-</script></body></html>
+'<tr><td class="grand" colspan="3" style="background:'+quote.color+'">Grand Total</td><td class="grand amt"
