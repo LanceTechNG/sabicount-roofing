@@ -30,15 +30,21 @@ input[type=color]{height:52px;padding:4px}select{margin-top:8px;background:var(-
 .hero{font-size:42px}.feature{padding:12px 0;border-bottom:1px solid #475569}
 .link{color:var(--accent);font-weight:bold;cursor:pointer}
 .topbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
-.iconBtn{background:var(--card);color:var(--text)}.shareRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.iconBtn{background:var(--card);color:var(--text)}
+.shareMain{width:100%;margin-top:16px;background:#22c55e;color:#000;font-size:18px;padding:16px}
+.shareOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99;align-items:flex-end}
+.shareOverlay.open{display:flex}
+.shareSheet{background:#fff;color:#111;width:100%;border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}
+.shareSheet h3{margin:4px 0 14px;font-size:20px}
+.shareOpt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#f1f5f9;color:#111;margin:8px 0;padding:16px;font-size:16px}
+.shareOpt span{font-size:22px}
+.shareClose{width:100%;background:#0f172a;color:#fff;margin-top:10px;padding:15px}
 .wa{background:#25d366;color:#000}.copyBtn{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
-.pdfBtn{background:#ef4444;color:#fff}.imgBtn{background:#38bdf8;color:#000}
 .logoBox{border:2px dashed #94a3b8;border-radius:14px;padding:14px;text-align:center;margin-top:10px}
 .logoBox img{width:76px;height:42px;object-fit:contain}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff}
 .paper{background:#fff;color:#111;border:4px solid #facc15;border-radius:14px;padding:18px 14px;margin-top:14px}
-.qTop{display:flex;align-items:center;gap:12px}
-.qLogo{width:76px;height:42px;flex:0 0 76px;object-fit:contain}
+.qTop{display:flex;align-items:center;gap:12px}.qLogo{width:76px;height:42px;flex:0 0 76px;object-fit:contain}
 .qBiz{font-size:21px;font-weight:800;color:#0b2a5b;line-height:1.15}
 .qLine{height:4px;background:#facc15;margin:14px 0 10px}
 .qTitle{background:#facc15;color:#000;text-align:center;font-size:25px;font-weight:900;padding:14px 8px}
@@ -49,7 +55,7 @@ input[type=color]{height:52px;padding:4px}select{margin-top:8px;background:var(-
 .qTable .sec{background:#e8edf5;font-weight:800}.qTable .subT{background:#eef2f7;font-weight:800}
 .qTable .grand{background:#0b2a5b;color:#fff;font-weight:900;font-size:16px}
 .qTable .amt{text-align:right;white-space:nowrap}.qThanks{text-align:center;padding:16px 0 4px}
-@media print{body{background:#fff;padding:0}.card{padding:0}.card>*{display:none}.card>.paper{display:block}}
+@media print{body{background:#fff;padding:0}.card{padding:0}.card>*{display:none}.card>.paper{display:block}.shareOverlay{display:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script></head>
@@ -62,10 +68,10 @@ var quote={biz:'LANCEMINIUM Global Ltd.',title:'QUOTATION',client:'Mr. Jerry',si
 items:[{name:'Stone-coated Tiles',q:900,p:6000},{name:'Ridge Cap',q:100,p:3000},{name:'Valley Gutter',q:42,p:6000}],
 acc:50000,inst:700000,trans:100000,disc:5000,logo:'',color:'#0b2a5b',accent:'#facc15'};
 var prices={'Aluminum Roofing Sheets':24500,'Stone-coated Tiles':6000,'Shingle Tiles':6000,'Ridge Cap':3000,'Valley Gutter':6000,'Timber 2 x 3':5000,'Timber 2 x 4':6500,'Timber 3 x 4':8000,'Cladding':7500,'Trimming':8025,'Gutter':9000,'Fascia Board':4500,'Roofing Nails':1200,'Sealant / Gum':3500,'Binding Wire':2500,'Water Collector':15000,'Others':0};
-try{var s=JSON.parse(localStorage.getItem('sabicount_v19')||'null');
+try{var s=JSON.parse(localStorage.getItem('sabicount_v20')||localStorage.getItem('sabicount_v19')||'null');
 if(s){roof=s.roof||[];queue=s.queue||[];trimBulk=s.trimBulk||[];ceilBulk=s.ceilBulk||[];theme=s.theme||'dark';if(s.quote)quote=Object.assign(quote,s.quote)}}catch(e){}
 document.body.className=theme=='dark'?'':theme;
-function save(){try{localStorage.setItem('sabicount_v19',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
+function save(){try{localStorage.setItem('sabicount_v20',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
 function go(r){route=r;render()}function fmt(n){return '\u20A6'+Number(n||0).toLocaleString('en-NG')}
 function area(w,l,q){return w*l*(q||1)}
 function parseList(id){return document.getElementById(id).value.split(/[, ]+/).map(Number).filter(function(n){return n>0})}
@@ -78,14 +84,35 @@ function summaryText(){var t='SabiCount Roofing - Material Summary\n';
 if(roof.length){var m=0,p=0;roof.forEach(function(x){m+=x.q*x.len;p+=x.q});t+='ROOFING: '+m.toFixed(2)+'m | '+p+' pcs\n'}
 if(trimBulk.length)trimBulk.forEach(function(x,i){t+=(i+1)+'. Trimming '+x.q+' x '+x.len+'m x '+x.wid+'mm\n'});
 if(ceilBulk.length){var a=0;ceilBulk.forEach(function(x){a+=area(x.wid,x.len,x.q)});t+='CEILING AREA: '+a.toFixed(2)+' sqm\n'}return t}
-function shareButtons(){return '<div class="shareRow"><button class="copyBtn" onclick="copySummary()">COPY</button><button class="wa" onclick="shareWhatsApp()">WHATSAPP</button></div>'}
-function copySummary(){navigator.clipboard.writeText(summaryText()).then(function(){alert('Copied')})}
-function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank')}
+function shareButtons(){return '<button class="shareMain" onclick="openShare(\'summary\')">SHARE</button>'}
+function openShare(kind){window._shareKind=kind;var o=document.getElementById('shareOverlay');if(o)o.classList.add('open')}
+function closeShare(){var o=document.getElementById('shareOverlay');if(o)o.classList.remove('open')}
+function shareMenuHTML(){return '<div class="shareOverlay" id="shareOverlay" onclick="if(event.target==this)closeShare()"><div class="shareSheet"><h3>Share</h3>'+
+'<button class="shareOpt" onclick="doShareOption(\'whatsapp\')"><span>💬</span> WhatsApp</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'copy\')"><span>📋</span> Copy Text</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'pdf\')"><span>📄</span> PDF / Save as PDF</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'gallery\')"><span>🖼️</span> Download to Gallery</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'image\')"><span>📤</span> Share Image</button>'+
+'<button class="shareOpt" onclick="doShareOption(\'print\')"><span>🖨️</span> Print</button>'+
+'<button class="shareClose" onclick="closeShare()">Cancel</button></div></div>'}
+function doShareOption(opt){closeShare();
+if(window._shareKind=='quote'){
+if(opt=='whatsapp')shareQuote();else if(opt=='copy')copyQuote();
+else if(opt=='pdf')printQuote();else if(opt=='gallery')downloadQuoteImage();
+else if(opt=='image')shareQuoteImage();else if(opt=='print')window.print();
+}else{
+if(opt=='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank');
+else if(opt=='copy')copyText(summaryText());
+else if(opt=='pdf'||opt=='print')window.print();
+else if(opt=='gallery'||opt=='image')alert('Open QUOTATION tab to download/share quotation image');
+}}
+function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('Copied')}).catch(function(){fallbackCopy(txt)})}else fallbackCopy(txt)}
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('Copied')}catch(e){alert(txt)}ta.remove()}
 function render(){var root=document.getElementById('root');
 if(route=='intro')root.innerHTML=introHTML();else if(route=='login')root.innerHTML=loginHTML();
 else if(route=='register')root.innerHTML=registerHTML();else if(route=='forgot')root.innerHTML=forgotHTML();
-else if(route=='settings')root.innerHTML=settingsHTML();
-else{root.innerHTML=homeHTML();if(current=='TRIMMING')renderTrim();if(current=='CEILING / CLADDING')renderCeil()}save()}
+else if(route=='settings')root.innerHTML=settingsHTML()+shareMenuHTML();
+else{root.innerHTML=homeHTML()+shareMenuHTML();if(current=='TRIMMING')renderTrim();if(current=='CEILING / CLADDING')renderCeil()}save()}
 function introHTML(){return '<div class="sub">by LanceTechNG</div><h1 class="hero">SabiCount Roofing</h1><p class="sub">Roofing, trimming, ceiling/cladding and professional quotation.</p><div class="card"><div class="feature"><b>ROOFING SHEETS</b></div><div class="feature"><b>TRIMMING + OPTIMIZATION</b></div><div class="feature"><b>QUOTATION + LOGO + PDF</b></div></div><button class="optBtn" onclick="go(\'register\')">GET STARTED</button><button class="ghost" onclick="go(\'login\')">LOGIN</button>'}
 function loginHTML(){return '<h1>Welcome Back</h1><div class="card"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doLogin()">LOGIN</button><p class="small"><span class="link" onclick="go(\'forgot\')">Forgot password?</span></p><p class="small">No account? <span class="link" onclick="go(\'register\')">Register</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
 function registerHTML(){return '<h1>Create Account</h1><div class="card"><label>Full Name</label><input id="name"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doRegister()">REGISTER</button><p class="small">Already have account? <span class="link" onclick="go(\'login\')">Login</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
@@ -182,8 +209,8 @@ return '<div class="card"><h2>QUOTATION</h2>'+
 '<select onchange="addPreset(this.value);this.value=\'\'">'+opts+'</select>'+
 '<button class="ghost" onclick="importCalc()">IMPORT CALCULATION</button><h3>Materials: Item | Qty | Unit Price</h3>'+items+
 '<button class="add" onclick="quote.items.push({name:\'\',q:1,p:0});render()">+ Add Item</button>'+
-'<div class="row"><div><label>Accessories \u20A6</label><input type="number" value="'+quote.acc+'" onchange="quote.acc=parseFloat(this.value)||0;render()"></div><div><label>Installation \u20A6</label><input type="number" value="'+quote.inst+'" onchange="quote.inst=parseFloat(this.value)||0;render()"></div></div>'+
-'<div class="row"><div><label>Transport \u20A6</label><input type="number" value="'+quote.trans+'" onchange="quote.trans=parseFloat(this.value)||0;render()"></div><div><label>Discount \u20A6</label><input type="number" value="'+quote.disc+'" onchange="quote.disc=parseFloat(this.value)||0;render()"></div></div>'+
+'<div class="row"><div><label>Accessories</label><input type="number" value="'+quote.acc+'" onchange="quote.acc=parseFloat(this.value)||0;render()"></div><div><label>Installation</label><input type="number" value="'+quote.inst+'" onchange="quote.inst=parseFloat(this.value)||0;render()"></div></div>'+
+'<div class="row"><div><label>Transport</label><input type="number" value="'+quote.trans+'" onchange="quote.trans=parseFloat(this.value)||0;render()"></div><div><label>Discount</label><input type="number" value="'+quote.disc+'" onchange="quote.disc=parseFloat(this.value)||0;render()"></div></div>'+
 '<div class="paper" id="qPaper" style="border-color:'+quote.accent+'">'+
 '<div class="qTop">'+(quote.logo?'<img class="qLogo" src="'+quote.logo+'">':defaultLogo())+'<div class="qBiz" style="color:'+quote.color+'">'+quote.biz+'</div></div>'+
 '<div class="qLine" style="background:'+quote.accent+'"></div><div class="qTitle" style="background:'+quote.accent+'">'+quote.title+'</div>'+
@@ -199,9 +226,7 @@ return '<div class="card"><h2>QUOTATION</h2>'+
 '<tr><td colspan="3">Discount</td><td class="amt">- '+fmt(quote.disc)+'</td></tr>'+
 '<tr><td class="grand" colspan="3" style="background:'+quote.color+'">Grand Total</td><td class="grand amt" style="background:'+quote.color+'">'+fmt(t.final)+'</td></tr></table>'+
 '<div class="qThanks">Thank you for your patronage.</div></div>'+
-'<h3>Share Quotation</h3><div class="shareRow"><button class="wa" onclick="shareQuote()">WHATSAPP</button><button class="copyBtn" onclick="copyQuote()">COPY</button>'+
-'<button class="pdfBtn" onclick="printQuote()">PDF / PRINT</button><button class="imgBtn" onclick="downloadQuoteImage()">SAVE TO GALLERY</button>'+
-'<button class="optBtn" onclick="shareQuoteImage()">SHARE IMAGE</button><button class="copyBtn" onclick="window.print()">PRINT</button></div>'+
+'<button class="shareMain" onclick="openShare(\'quote\')">SHARE</button>'+
 '<button class="optBtn" onclick="saveProject()">SAVE QUOTATION / PROJECT</button>'+
 '<button class="danger" onclick="clearQuote()">Clear Quotation</button></div>'}
 function addPreset(name){if(!name)return;quote.items.push({name:name,q:1,p:prices[name]||0});render()}
@@ -213,13 +238,26 @@ if(!m&&!trimBulk.length&&!ceilBulk.length){alert('No calculation');return}render
 function quoteText(){var t=qTotal(),txt='*'+quote.biz+'*\n*QUOTATION*\n\nClient: '+quote.client+'\nSite: '+quote.site+'\nProduct: '+quote.product+' | '+quote.gauge+' | '+quote.colour+'\n\n';
 quote.items.forEach(function(x){txt+='- '+x.name+' - '+x.q+' x '+fmt(x.p)+' = '+fmt(x.q*x.p)+'\n'});
 txt+='\nMaterials: '+fmt(t.mat)+'\nAccessories: '+fmt(quote.acc)+'\nInstallation: '+fmt(quote.inst)+'\nTransport: '+fmt(quote.trans)+'\nDiscount: -'+fmt(quote.disc)+'\n*GRAND TOTAL: '+fmt(t.final)+'*\n\nThank you for your patronage.';return txt}
-function copyQuote(){navigator.clipboard.writeText(quoteText()).then(function(){alert('Copied')})}
+function copyQuote(){copyText(quoteText())}
 function shareQuote(){window.open('https://wa.me/?text='+encodeURIComponent(quoteText()),'_blank')}
 function printQuote(){alert('Choose Save as PDF');setTimeout(function(){window.print()},300)}
-function quoteCanvas(){return html2canvas(document.getElementById('qPaper'),{scale:2,useCORS:true,backgroundColor:'#ffffff'})}
-function downloadQuoteImage(){quoteCanvas().then(function(c){var a=document.createElement('a');a.download='quotation-'+(quote.client||'client')+'.png';a.href=c.toDataURL('image/png');a.click();alert('Downloaded. Check Gallery/Downloads')})}
-function shareQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){var file=new File([blob],'quotation.png',{type:'image/png'});
-if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Quotation',text:quoteText()})}else{downloadQuoteImage()}})})}
+function quoteCanvas(){var el=document.getElementById('qPaper');if(!el){alert('Quotation preview no dey');return Promise.reject()}
+if(typeof html2canvas=='undefined'){alert('Image tool never load. Check internet, refresh.');return Promise.reject()}
+return html2canvas(el,{scale:2,useCORS:true,allowTaint:true,backgroundColor:'#ffffff',logging:false})}
+function downloadQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){
+if(!blob){alert('Image fail, try Share Image');return}
+var url=URL.createObjectURL(blob);var a=document.createElement('a');
+a.href=url;a.download='quotation-'+(quote.client||'client').replace(/[^a-z0-9]/gi,'_')+'.png';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(url)},3000);
+alert('Downloaded. Check Gallery / Downloads')},'image/png')}).catch(function(e){alert('Download fail: '+(e&&e.message?e.message:e))})}
+function shareQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){
+if(!blob){alert('Image fail');return}
+var file;try{file=new File([blob],'quotation.png',{type:'image/png'})}catch(e){file=null}
+if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+navigator.share({files:[file],title:'Quotation',text:quoteText()}).catch(function(){})
+}else{alert('Share Image no support for this browser, I go download am instead');downloadQuoteImage()}
+},'image/png')}).catch(function(e){alert('Share fail: '+(e&&e.message?e.message:e))})}
 function clearQuote(){if(confirm('Clear quotation?')){var biz=quote.biz,logo=quote.logo,color=quote.color,accent=quote.accent;
 quote={biz:biz,title:'QUOTATION',client:'',site:'',product:'',gauge:'0.45mm',colour:'Charcoal Black',items:[],acc:0,inst:0,trans:0,disc:0,logo:logo,color:color,accent:accent};render()}}
 render();
