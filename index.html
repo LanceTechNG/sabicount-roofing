@@ -39,26 +39,26 @@ input[type=color]{height:52px;padding:4px}select{margin-top:8px;background:var(-
 .logoBox{border:2px dashed #94a3b8;border-radius:14px;padding:14px;text-align:center;margin-top:10px}
 .logoBox img{width:86px;height:38px;object-fit:contain}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff}
-.paper{background:#fff;color:#111;border:4px solid #facc15;border-radius:14px;padding:10px;margin-top:14px;line-height:1.2}
+.paper{background:#fff;color:#111;border:4px solid #facc15;border-radius:14px;padding:8px;margin-top:14px;line-height:1.15}
 .qTop{display:flex;align-items:center;gap:10px}.qLogo{width:86px;height:38px;flex:0 0 86px;object-fit:contain}
-.qBiz{font-size:19px;font-weight:800;color:#0b2a5b;line-height:1.1}
-.qDesc{font-size:13px;font-style:italic;color:#334155;line-height:1.2}
-.qRc{font-size:13px;font-weight:700;line-height:1.2}
-.qLine{height:3px;background:#facc15;margin:7px 0 5px}
-.qTitle{background:#facc15;color:#000;text-align:center;font-size:20px;font-weight:900;padding:7px 5px;line-height:1.15;text-transform:uppercase}
-.qMeta{display:grid;grid-template-columns:1fr 1.1fr;gap:6px;margin:7px 2px;font-size:13px;line-height:1.25}
-.qTable{width:100%;border-collapse:collapse;font-size:13px;line-height:1.15;table-layout:fixed}
-.qTable th{background:#0b1e3a;color:#facc15;padding:4px 5px;text-align:left;border:1px solid #0b1e3a}
-.qTable td{padding:3px 5px;border:1px solid #94a3b8;overflow-wrap:break-word}
+.qBiz{font-size:18px;font-weight:800;color:#0b2a5b;line-height:1.1}
+.qDesc{font-size:12.5px;font-style:italic;color:#334155;line-height:1.15}
+.qRc{font-size:12.5px;font-weight:700;line-height:1.15}
+.qLine{height:3px;background:#facc15;margin:5px 0 3px}
+.qTitle{background:#facc15;color:#000;text-align:center;font-size:17px;font-weight:900;padding:4px 5px;line-height:1.1;text-transform:uppercase}
+.qMeta{display:grid;grid-template-columns:1fr 1.1fr;gap:4px;margin:4px 2px;font-size:12.5px;line-height:1.2}
+.qTable{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.1;table-layout:fixed}
+.qTable th{background:#0b1e3a;color:#facc15;padding:3px 5px;text-align:left;border:1px solid #0b1e3a}
+.qTable td{padding:2px 5px;border:1px solid #94a3b8;overflow-wrap:break-word}
 .qTable .sec{background:#e8edf5;font-weight:800;padding:2px 5px}.qTable .subT{background:#eef2f7;font-weight:800}
 .qTable .grand{background:#0b2a5b;color:#fff;font-weight:900;font-size:14px}
-.qTable .amt{text-align:right;white-space:nowrap}.qThanks{text-align:center;padding:6px 0 1px;font-size:13px}
+.qTable .amt{text-align:right;white-space:nowrap}.qThanks{text-align:center;padding:4px 0 0;font-size:12.5px}
 @media print{body{background:#fff;padding:0}.card{padding:0}.card>*{display:none}.card>.paper{display:block}.shareOverlay{display:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script></head>
 <body><div id="root"></div><script>
-var sb=window.supabase.createClient('https://gqhnzbnvtreospecwhlq.supabase.co','sb_publishable_a0fFI9muu3V3usCD7tYapA_lkbAwtPW');
+var sb=null;try{sb=window.supabase.createClient('https://gqhnzbnvtreospecwhlq.supabase.co','sb_publishable_a0fFI9muu3V3usCD7tYapA_lkbAwtPW')}catch(e){}
 var STOCK_WIDTH=1200,route='intro',current='QUOTATION',user=null,theme='dark';
 var types=['ROOFING SHEETS','TRIMMING','CEILING / CLADDING','QUOTATION'];
 var roof=[],queue=[],trimBulk=[],ceilBulk=[],lastOptHTML='';
@@ -66,12 +66,12 @@ var quote={biz:'LANCEMINIUM Global Ltd.',desc:'Roofing Master in Africa',rc:'RC:
 items:[{name:'Stone-coated Tiles',q:900,p:6000},{name:'Ridge Cap',q:100,p:3000},{name:'Valley Gutter',q:42,p:6000}],
 acc:50000,inst:700000,trans:100000,disc:5000,logo:'',color:'#0b2a5b',accent:'#facc15'};
 var prices={'Aluminum Roofing Sheets':24500,'Stone-coated Tiles':6000,'Shingle Tiles':6000,'Ridge Cap':3000,'Valley Gutter':6000,'Timber 2 x 3':5000,'Timber 2 x 4':6500,'Timber 3 x 4':8000,'Cladding':7500,'Trimming':8025,'Gutter':9000,'Fascia Board':4500,'Roofing Nails':1200,'Sealant / Gum':3500,'Binding Wire':2500,'Water Collector':15000,'Others':0};
-try{var s=JSON.parse(localStorage.getItem('sabicount_v24')||localStorage.getItem('sabicount_v22')||'null');
+try{var s=JSON.parse(localStorage.getItem('sabicount_v26')||localStorage.getItem('sabicount_v24')||'null');
 if(s){roof=s.roof||[];queue=s.queue||[];trimBulk=s.trimBulk||[];ceilBulk=s.ceilBulk||[];theme=s.theme||'dark';
 if(s.quote){quote=Object.assign(quote,s.quote);
-if(!quote.desc||quote.desc=='Asaba, Delta State')quote.desc=(quote.addr&&quote.addr!='Asaba, Delta State')?quote.addr:'Roofing Master in Africa'}}}catch(e){}
+if(!quote.desc||quote.desc=='Asaba, Delta State')quote.desc='Roofing Master in Africa'}}}catch(e){}
 document.body.className=theme=='dark'?'':theme;
-function save(){try{localStorage.setItem('sabicount_v24',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
+function save(){try{localStorage.setItem('sabicount_v26',JSON.stringify({roof:roof,queue:queue,trimBulk:trimBulk,ceilBulk:ceilBulk,theme:theme,quote:quote}))}catch(e){}}
 function go(r){route=r;render()}function fmt(n){return '\u20A6'+Number(n||0).toLocaleString('en-NG')}
 function area(w,l,q){return w*l*(q||1)}
 function parseList(id){return document.getElementById(id).value.split(/[, ]+/).map(Number).filter(function(n){return n>0})}
@@ -106,23 +106,23 @@ function introHTML(){return '<div class="sub">by LanceTechNG</div><h1 class="her
 function loginHTML(){return '<h1>Welcome Back</h1><div class="card"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doLogin()">LOGIN</button><p class="small"><span class="link" onclick="go(\'forgot\')">Forgot password?</span></p><p class="small">No account? <span class="link" onclick="go(\'register\')">Register</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
 function registerHTML(){return '<h1>Create Account</h1><div class="card"><label>Full Name</label><input id="name"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button class="optBtn" onclick="doRegister()">REGISTER</button><p class="small">Already have account? <span class="link" onclick="go(\'login\')">Login</span></p></div><button class="ghost" onclick="go(\'intro\')">Back</button>'}
 function forgotHTML(){return '<h1>Forgot Password</h1><div class="card"><label>Email</label><input id="email" type="email"><button class="optBtn" onclick="doForgot()">SEND RESET LINK</button></div><button class="ghost" onclick="go(\'login\')">Back</button>'}
-async function doRegister(){var nm=document.getElementById('name').value.trim(),em=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
+async function doRegister(){if(!sb){alert('Network, refresh');return}var nm=document.getElementById('name').value.trim(),em=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;
 if(!nm||!em||pw.length<6){alert('Fill name, email, password min 6');return}
 var meta={};meta.full_name=nm;var opts={};opts.data=meta;var payload={};payload.email=em;payload.password=pw;payload.options=opts;
 var res=await sb.auth.signUp(payload);if(res.error){alert(res.error.message);return}
 if(res.data.session){setUser(res.data.user);go('home')}else{alert('Check email');go('login')}}
-async function doLogin(){var res=await sb.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
+async function doLogin(){if(!sb){alert('Network, refresh');return}var res=await sb.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
 if(res.error){alert(res.error.message);return}setUser(res.data.user);go('home')}
-async function doForgot(){var em=document.getElementById('email').value.trim();if(!em){alert('Enter email');return}
+async function doForgot(){if(!sb){alert('Network, refresh');return}var em=document.getElementById('email').value.trim();if(!em){alert('Enter email');return}
 var res=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.href});if(res.error){alert(res.error.message);return}alert('Reset link sent');go('login')}
-async function doLogout(){await sb.auth.signOut();user=null;go('intro')}
+async function doLogout(){if(sb)await sb.auth.signOut();user=null;go('intro')}
 function setUser(u){var nm=u.email;if(u.user_metadata&&u.user_metadata.full_name)nm=u.user_metadata.full_name;
-user={id:u.id,email:u.email,name:nm};var prof={};prof.id=user.id;prof.full_name=user.name;prof.email=user.email;sb.from('profiles').upsert(prof).then(function(){})}
-async function saveProject(){if(!user){alert('Login first');return}var title=prompt('Project title',quote.client||'Roofing Project');if(!title)return;
+user={id:u.id,email:u.email,name:nm};if(sb){var prof={};prof.id=user.id;prof.full_name=user.name;prof.email=user.email;sb.from('profiles').upsert(prof).then(function(){})}}
+async function saveProject(){if(!user||!sb){alert('Login first');return}var title=prompt('Project title',quote.client||'Roofing Project');if(!title)return;
 var d={};d.roof=roof;d.trimBulk=trimBulk;d.ceilBulk=ceilBulk;d.quote=quote;d.current=current;
 var row={};row.user_id=user.id;row.title=title;row.data=d;
 var res=await sb.from('projects').insert(row);if(res.error){alert(res.error.message);return}alert('Saved')}
-async function loadHistory(){var box=document.getElementById('historyList');box.innerHTML='Loading...';
+async function loadHistory(){var box=document.getElementById('historyList');if(!sb){box.innerHTML='Network';return}box.innerHTML='Loading...';
 var res=await sb.from('projects').select('*').order('created_at',{ascending:false});
 if(res.error){box.innerHTML=res.error.message;return}window._projects=res.data;
 box.innerHTML=res.data.map(function(p,i){return '<div class="sheet"><b>'+p.title+'</b><br><span class="small">'+new Date(p.created_at).toLocaleString()+'</span><button class="optBtn" onclick="openProject('+i+')">OPEN</button><button class="danger" onclick="deleteProject('+i+')">DELETE</button></div>'}).join('')||'No project'}
@@ -178,7 +178,7 @@ ctx.putImageData(d,0,0);if(maxX<=minX){quote.logo=c.toDataURL('image/png');rende
 var out=document.createElement('canvas');out.width=maxX-minX+1;out.height=maxY-minY+1;
 out.getContext('2d').drawImage(c,minX,minY,out.width,out.height,0,0,out.width,out.height);
 quote.logo=out.toDataURL('image/png');URL.revokeObjectURL(url);render()};img.src=url}
-function defaultLogo(){return '<svg class="qLogo" viewBox="0 0 86 38"><defs><clipPath id="lg"><polygon points="1,37 27,1 85,37"/></clipPath></defs><g clip-path="url(#lg)"><rect x="-12" y="0" width="15" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="3" y="0" width="13" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="16" y="0" width="13" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="29" y="0" width="13" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="42" y="0" width="12" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="54" y="0" width="12" height="38" fill="#0000ff" transform="skewX(-28)"/><rect x="66" y="0" width="11" height="38" fill="#ff0000" transform="skewX(-28)"/><rect x="77" y="0" width="20" height="38" fill="#0000ff" transform="skewX(-28)"/></g></svg>'}
+function defaultLogo(){return '<svg class="qLogo" viewBox="0 0 86 38"><defs><clipPath id="lg"><polygon points="1,37 20,1 85,37"/></clipPath></defs><g clip-path="url(#lg)"><rect x="-14" y="0" width="16" height="38" fill="#0000a0" transform="skewX(-24)"/><rect x="2" y="0" width="14" height="38" fill="#ff0000" transform="skewX(-24)"/><rect x="16" y="0" width="14" height="38" fill="#0000a0" transform="skewX(-24)"/><rect x="30" y="0" width="13" height="38" fill="#ff0000" transform="skewX(-24)"/><rect x="43" y="0" width="12" height="38" fill="#0000a0" transform="skewX(-24)"/><rect x="55" y="0" width="20" height="38" fill="#ff0000" transform="skewX(-24)"/></g></svg>'}
 function quotationHTML(){var t=qTotal();
 var opts='<option value="">+ Add from Stock</option>'+Object.keys(prices).map(function(k){return '<option>'+k+'</option>'}).join('');
 var items=quote.items.map(function(x,i){return '<div class="qline"><input value="'+x.name+'" onchange="quote.items['+i+'].name=this.value;save()"><input type="number" value="'+x.q+'" onchange="quote.items['+i+'].q=parseFloat(this.value)||0;render()"><input type="number" value="'+x.p+'" onchange="quote.items['+i+'].p=parseFloat(this.value)||0;render()"><button class="del" onclick="quote.items.splice('+i+',1);render()">X</button></div><p class="small">'+fmt(x.q*x.p)+'</p>'}).join('')||'<p class="small">No materials</p>';
@@ -190,7 +190,7 @@ return '<div class="card"><h2>QUOTATION</h2>'+
 '<label>Business Name</label><input value="'+quote.biz+'" onchange="setQ(\'biz\',this.value);render()">'+
 '<label>Company Description (wetin company dey do)</label><input value="'+quote.desc+'" placeholder="e.g. Roofing Master in Africa" onchange="setQ(\'desc\',this.value);render()">'+
 '<label>RC Number</label><input value="'+quote.rc+'" onchange="setQ(\'rc\',this.value);render()">'+
-'<div class="logoBox">'+(quote.logo?'<img src="'+quote.logo+'"><br><button class="danger" onclick="quote.logo=\'\';render()">Remove Logo</button>':'<b>Your Logo</b><p class="small">Upload logo, white go comot, e go fit box 86 x 38.</p>')+'<input type="file" accept="image/*" onchange="readLogo(this)"></div>'+
+'<div class="logoBox">'+(quote.logo?'<img src="'+quote.logo+'"><br><button class="danger" onclick="quote.logo=\'\';render()">Remove Logo</button>':'<b>Your Logo</b><p class="small">Upload logo only, white go comot, e go fit box 86 x 38.</p>')+'<input type="file" accept="image/*" onchange="readLogo(this)"></div>'+
 '<h3>Custom Design</h3><div class="swatches">'+sw+'</div>'+
 '<div class="row"><div><label>Main Color</label><input type="color" value="'+quote.color+'" onchange="quote.color=this.value;render()"></div><div><label>Accent Color</label><input type="color" value="'+quote.accent+'" onchange="quote.accent=this.value;render()"></div></div>'+
 '<label>Yellow Box Title (editable)</label><input value="'+quote.title+'" onchange="setQ(\'title\',this.value);render()">'+
@@ -220,4 +220,36 @@ return '<div class="card"><h2>QUOTATION</h2>'+
 '<tr><td colspan="3">Transport</td><td class="amt">'+fmt(quote.trans)+'</td></tr>'+
 '<tr><td class="subT" colspan="3">Sub Total</td><td class="subT amt">'+fmt(t.sub)+'</td></tr>'+
 '<tr><td colspan="3">Discount</td><td class="amt">- '+fmt(quote.disc)+'</td></tr>'+
-'<tr><td class="grand" colspan="3" style="background:'+quote.color+'">Grand Total</td><td class="grand amt"
+'<tr><td class="grand" colspan="3" style="background:'+quote.color+'">Grand Total</td><td class="grand amt" style="background:'+quote.color+'">'+fmt(t.final)+'</td></tr></table>'+
+'<div class="qThanks">Thank you for your patronage.</div></div>'+
+'<button class="shareMain" onclick="openShare(\'quote\')">SHARE</button>'+
+'<button class="optBtn" onclick="saveProject()">SAVE QUOTATION / PROJECT</button>'+
+'<button class="danger" onclick="clearQuote()">Clear Quotation</button></div>'}
+function addPreset(name){if(!name)return;quote.items.push({name:name,q:1,p:prices[name]||0});render()}
+function importCalc(){var m=0;roof.forEach(function(x){m+=x.q*x.len});
+if(m)quote.items.push({name:quote.work+' ('+m.toFixed(2)+'m)',q:+m.toFixed(2),p:0});
+trimBulk.forEach(function(x){quote.items.push({name:'Trimming '+x.len+'m x '+x.wid+'mm',q:x.q,p:8025})});
+ceilBulk.forEach(function(x){quote.items.push({name:'Ceiling/Cladding',q:x.q,p:7500})});
+if(!m&&!trimBulk.length&&!ceilBulk.length){alert('No calculation');return}render()}
+function quoteText(){var t=qTotal(),txt='*'+quote.biz+'*\n'+quote.desc+'\n'+quote.rc+'\n*'+quote.title+'*\n\nClient: '+quote.client+'\nSite: '+quote.site+'\nWork: '+quote.work+'\nProduct: '+quote.product+' | '+quote.gauge+' | '+quote.colour+'\n\n';
+quote.items.forEach(function(x){txt+='- '+x.name+' - '+x.q+' x '+fmt(x.p)+' = '+fmt(x.q*x.p)+'\n'});
+txt+='\nMaterials: '+fmt(t.mat)+'\nAccessories: '+fmt(quote.acc)+'\nInstallation: '+fmt(quote.inst)+'\nTransport: '+fmt(quote.trans)+'\nDiscount: -'+fmt(quote.disc)+'\n*GRAND TOTAL: '+fmt(t.final)+'*\n\nThank you for your patronage.';return txt}
+function copyQuote(){copyText(quoteText())}
+function shareQuote(){window.open('https://wa.me/?text='+encodeURIComponent(quoteText()),'_blank')}
+function printQuote(){alert('Choose Save as PDF');setTimeout(function(){window.print()},300)}
+function quoteCanvas(){var el=document.getElementById('qPaper');if(!el)return Promise.reject();
+if(typeof html2canvas=='undefined'){alert('Refresh, image tool never load');return Promise.reject()}
+return html2canvas(el,{scale:2,useCORS:true,allowTaint:true,backgroundColor:'#ffffff'})}
+function downloadQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){if(!blob)return;
+var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
+a.download='quotation-'+(quote.client||'client').replace(/[^a-z0-9]/gi,'_')+'.png';
+document.body.appendChild(a);a.click();a.remove();alert('Downloaded. Check Gallery')},'image/png')}).catch(function(){alert('Download fail')})}
+function shareQuoteImage(){quoteCanvas().then(function(c){c.toBlob(function(blob){if(!blob)return;
+var file;try{file=new File([blob],'quotation.png',{type:'image/png'})}catch(e){file=null}
+if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:'Quotation',text:quoteText()}).catch(function(){});
+else{alert('Share Image no support, download instead');downloadQuoteImage()}},'image/png')}).catch(function(){alert('Share fail')})}
+function clearQuote(){if(confirm('Clear?')){var biz=quote.biz,desc=quote.desc,rc=quote.rc,logo=quote.logo,color=quote.color,accent=quote.accent;
+quote={biz:biz,desc:desc,rc:rc,title:'ALUMINUM ROOFING QUOTATION',work:'Aluminum - Met-copo',client:'',site:'',product:'',gauge:'0.45mm',colour:'Charcoal Black',items:[],acc:0,inst:0,trans:0,disc:0,logo:logo,color:color,accent:accent};render()}}
+render();
+if(sb)sb.auth.getSession().then(function(res){if(res.data.session){setUser(res.data.session.user);route='home';render()}});
+</script></body></html>b
